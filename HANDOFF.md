@@ -25,10 +25,10 @@ git ls-remote origin refs/heads/main
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: implement daily and calendar-month glucose reports
+Checkpoint commit: feat: build authentication screens and protected frontend routes
 
-The backend core is complete. Reports provide exact inclusive ranges, user-scoped SQL aggregates, null empty statistics, and sorted daily readings. Backend: 33 passed, including rollover, leap year, range boundaries, rounding, and data isolation. Lint and production build passed.
+Frontend sign-in and registration now use the live API and persistent session. Playwright verified account creation, password visibility, reload persistence, and sign-out. Backend: 33 passed. Frontend lint and build passed. Dashboard currently shows the signed-in greeting only.
 
-Last verified remote commit before this milestone: 351407e1122de5dd8c4ce45bd0ba399f2a1365f2. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: ca6038d618cb5e123f848b1fa603975ad97ca6e7. Use the commands above to verify the commit containing this update.
 
-Next: Build accessible authentication pages and protected routes, then implement dashboard, history, and reports.
+Next: Build the dashboard shell, date navigation, statistics, slot progress, and recent activity.

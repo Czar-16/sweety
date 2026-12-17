@@ -25,10 +25,10 @@ git ls-remote origin refs/heads/main
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: implement validated and user-scoped reading CRUD
+Checkpoint commit: feat: implement daily and calendar-month glucose reports
 
-Protected reading collection and item routes are complete. Shared validators in shared/index.js enforce glucose, slots, and calendar dates. PostgreSQL handles concurrent uniqueness. Create on a full day returns DAY_FULL. Reading ownership and duplicate edits are tested. Backend: 25 passed. Lint and build passed.
+The backend core is complete. Reports provide exact inclusive ranges, user-scoped SQL aggregates, null empty statistics, and sorted daily readings. Backend: 33 passed, including rollover, leap year, range boundaries, rounding, and data isolation. Lint and production build passed.
 
-Last verified remote commit before this milestone: 20dc5eddd8cd913b4043073f6c6732122e8db19f. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 351407e1122de5dd8c4ce45bd0ba399f2a1365f2. Use the commands above to verify the commit containing this update.
 
-Next: Implement the three report ranges and user-scoped statistics, then cover boundaries and empty reports.
+Next: Build accessible authentication pages and protected routes, then implement dashboard, history, and reports.

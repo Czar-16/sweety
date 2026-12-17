@@ -61,3 +61,8 @@ export function readingErrors(data, today, { partial = false } = {}) {
   }
   return errors;
 }
+
+export function previousMonth(date) {
+  const [year, month] = date.split('-').map(Number);
+  return month === 1 ? { year: year - 1, month: 12 } : { year, month: month - 1 };
+}

@@ -6,7 +6,7 @@
 - [x] Migrate and verify the PostgreSQL schema.
 - [x] Implement and test account registration, sessions, and authorization.
 - [x] Implement and test reading CRUD, validation, ownership, and concurrency.
-- [ ] Implement and test daily, month-to-date, and previous-month reports.
+- [x] Implement and test daily, month-to-date, and previous-month reports.
 - [ ] Build the responsive authentication, dashboard, reading, and report views.
 - [ ] Seed demo data, document setup, and verify the core patient journey.
 - [ ] Add and verify pagination.

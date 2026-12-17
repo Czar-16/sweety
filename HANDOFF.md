@@ -33,10 +33,10 @@ On this workspace the ignored `.env` already points to two separate Docker datab
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: cache reports with Redis and transactional invalidation
+Checkpoint commit: feat: log incomplete days in a BullMQ reminder worker
 
-Optional Redis caching is complete. Migration 002 adds a per-user reading revision and database trigger. Cache keys contain the account, report range anchor, report type, and DB revision. Tests cover hits, all reading mutations, scope isolation and exceptions. A real Redis container contained the expected cache entry, and live reports succeeded during its shutdown. npm test: 42 backend and 9 frontend passed. Lint and build passed.
+Migration 003 adds idempotent reminder logs. The separate worker schedules one 00:05 job in APP_TIMEZONE, selects the prior calendar date and records fewer than four readings without external notifications. Verified a real worker and Redis scheduler with two jobs for the same date yielding one log for the smoke-test patient. npm test: 44 backend and 9 frontend passed. Lint and build passed.
 
-Last verified remote commit before this milestone: cb158f92bfd5aa690982c86a350a32017d4855ed. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 81081bef7789318e2d7c19e023ad635687800bc6. Use the commands above to verify the commit containing this update.
 
-Next: Implement a separate BullMQ reminder worker with a once-per-patient/date database log.
+Next: Add a read-only doctor portal, role-restricted API and fictional assigned doctor account.

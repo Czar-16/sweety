@@ -123,6 +123,16 @@ docker run -d --name sweety-dev-redis -p 127.0.0.1:56379:6379 redis:7-alpine
 
 Set `REDIS_URL=redis://127.0.0.1:56379` for the API process. Keys include the user, report type, date, and reading revision, and expire after five minutes. A PostgreSQL trigger advances the revision in the same transaction as each reading mutation. The API falls back to PostgreSQL if Redis is unavailable.
 
+### Optional daily reminder worker
+
+With PostgreSQL migrated and Redis available, run the worker in a separate terminal:
+
+```sh
+REDIS_URL=redis://127.0.0.1:56379 npm run worker:reminders
+```
+
+One BullMQ scheduler runs at 00:05 in `APP_TIMEZONE` and checks the preceding calendar day. A worker job records incomplete days in PostgreSQL, including zero-reading days for accounts that already existed. The account/date primary key makes retries safe. The worker writes a log only. A stopped worker can delay its queued job, and the scheduler does not backfill every day missed during downtime.
+
 ### Notes and assumptions
 
 The input range defines acceptable data entry. Sweety presents values and units without clinical classifications. A single configurable calendar timezone defines today across all accounts. Sessions expire after eight hours of inactivity. For deeper implementation notes, see the project guide when completing the final documentation.

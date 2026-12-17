@@ -16,9 +16,11 @@
 - [x] Add and verify the monthly chart.
 - [x] Build and verify Docker Compose packaging.
 - [x] Add and verify reading form tests.
-- [ ] Evaluate Redis caching, BullMQ reminders, and assigned-patient doctor access.
+- [x] Add and verify optional Redis report caching.
+- [x] Add and verify optional BullMQ reminder logging.
+- [ ] Add and verify assigned-patient doctor access.
 - [ ] Complete QA, screenshots, learning documentation, and demo script.
 - [ ] Verify the remote and prepare the submission report.
 
 <!-- latest milestone -->
-Latest completed milestone: feat: cache reports with Redis and transactional invalidation
+Latest completed milestone: feat: log incomplete days in a BullMQ reminder worker

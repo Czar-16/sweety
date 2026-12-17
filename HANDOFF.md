@@ -25,10 +25,10 @@ git ls-remote origin refs/heads/main
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: chore: initialize Sweety workspaces and development configuration
+Checkpoint commit: feat: add PostgreSQL schema and migration runner
 
-Workspaces, Vite shell, ESLint, package lock, and placeholder environment are ready. `npm run lint` and `npm run build` passed. Development and test PostgreSQL containers started on ports 55432 and 55433. Migrations and feature tests are pending. The local .env is ignored.
+The development database on 55432 has users, readings, sessions, and migration tracking. Migration applied once and reported up to date on rerun. Lint and build passed. Express now has a database health endpoint. A separate test database is available on 55433. Account, reading, and report routes remain pending.
 
-Last verified remote commit before this milestone: none. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 6a1cdcdd52f1ac2467eb3248957d8622e10f1bb3. Use the commands above to verify the commit containing this update.
 
-Next: Add the PostgreSQL schema, migration runner, and database check.
+Next: Implement PostgreSQL-backed sessions, auth endpoints, protected route middleware, and API tests.

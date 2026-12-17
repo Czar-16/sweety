@@ -3,7 +3,7 @@
 - [x] Inspect the workspace, tools, and GitHub access.
 - [x] Establish an independent Git repository and configure the supplied remote.
 - [x] Initialize workspaces, environment configuration, and quality checks.
-- [ ] Migrate and verify the PostgreSQL schema.
+- [x] Migrate and verify the PostgreSQL schema.
 - [ ] Implement and test account registration, sessions, and authorization.
 - [ ] Implement and test reading CRUD, validation, ownership, and concurrency.
 - [ ] Implement and test daily, month-to-date, and previous-month reports.

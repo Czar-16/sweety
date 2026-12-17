@@ -61,7 +61,7 @@ Open [Sweety on port 8080](http://localhost:8080). The app waits for PostgreSQL,
 ### Tests and checks
 
 ```sh
-npm run test:server
+npm test
 npm run lint
 npm run build
 ```

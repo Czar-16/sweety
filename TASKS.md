@@ -15,10 +15,10 @@
 - [x] Add and verify pagination.
 - [x] Add and verify the monthly chart.
 - [x] Build and verify Docker Compose packaging.
-- [ ] Add and verify reading form tests.
+- [x] Add and verify reading form tests.
 - [ ] Evaluate Redis caching, BullMQ reminders, and assigned-patient doctor access.
 - [ ] Complete QA, screenshots, learning documentation, and demo script.
 - [ ] Verify the remote and prepare the submission report.
 
 <!-- latest milestone -->
-Latest completed milestone: chore: package Sweety and PostgreSQL with Docker Compose
+Latest completed milestone: test: cover reading form validation and submission

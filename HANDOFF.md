@@ -33,10 +33,10 @@ On this workspace the ignored `.env` already points to two separate Docker datab
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: chore: package Sweety and PostgreSQL with Docker Compose
+Checkpoint commit: test: cover reading form validation and submission
 
-Compose built the production image, created a fresh PostgreSQL volume, ran migrations, and passed app and database health checks. Seed inserted 109 readings, then zero on rerun and zero after Compose down and up. Demo login and paginated reads returned the same 109 persistent readings after restart. Backend: 40 passed. Lint and build passed.
+Vitest and React Testing Library now exercise valid payloads, missing/decimal/range/future validation, duplicate errors, focus, and save locking. npm test: 40 backend and 9 frontend tests passed. Lint and production build passed. Core and the first four bonuses are verified.
 
-Last verified remote commit before this milestone: 65e5866c526506de319d42215ff98246f4d25fdb. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 90c290388db672234d67f769715e890f5199244a. Use the commands above to verify the commit containing this update.
 
-Next: Add React Testing Library coverage for the reading form and run combined tests.
+Next: Add optional Redis report caching with transactional invalidation and verify cache fallback.

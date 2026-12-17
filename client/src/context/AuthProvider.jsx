@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { api } from '../services/api.js';
 import { AuthContext } from './auth.js';
 
@@ -6,6 +6,7 @@ export function AuthProvider({ children }) {
   const [account, setAccount] = useState(undefined);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
+  const expire = useCallback(() => setAccount(null), []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -34,6 +35,6 @@ export function AuthProvider({ children }) {
   }
 
   return <AuthContext.Provider value={{
-    account, error, authenticate, logout, retry, expire: () => setAccount(null),
+    account, error, authenticate, logout, retry, expire,
   }}>{children}</AuthContext.Provider>;
 }

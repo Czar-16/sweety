@@ -1,6 +1,8 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { useAuth } from './context/auth.js';
 import { AuthPage } from './pages/AuthPage.jsx';
+import { AppShell } from './components/AppShell.jsx';
+import { Dashboard } from './pages/Dashboard.jsx';
 
 function SessionBoundary({ protectedRoute = false }) {
   const { account, error, retry } = useAuth();
@@ -11,11 +13,6 @@ function SessionBoundary({ protectedRoute = false }) {
   return <Outlet />;
 }
 
-function Welcome() {
-  const { account, logout } = useAuth();
-  return <main className="center-state"><h1>Welcome, {account.user.name}</h1><button className="button secondary" onClick={logout}>Sign out</button></main>;
-}
-
 export function App() {
   return <Routes>
     <Route element={<SessionBoundary />}>
@@ -23,7 +20,9 @@ export function App() {
       <Route path="/register" element={<AuthPage key="register" register />} />
     </Route>
     <Route element={<SessionBoundary protectedRoute />}>
-      <Route index element={<Welcome />} />
+      <Route element={<AppShell />}>
+        <Route index element={<Dashboard />} />
+      </Route>
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>;

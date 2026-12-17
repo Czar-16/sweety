@@ -7,7 +7,10 @@
 - [x] Implement and test account registration, sessions, and authorization.
 - [x] Implement and test reading CRUD, validation, ownership, and concurrency.
 - [x] Implement and test daily, month-to-date, and previous-month reports.
-- [ ] Build the responsive authentication, dashboard, reading, and report views.
+- [x] Build authentication pages and protected navigation.
+- [ ] Build the dashboard overview and date selector.
+- [ ] Integrate reading history and management forms.
+- [ ] Integrate daily, month-to-date, and previous-month report views.
 - [ ] Seed demo data, document setup, and verify the core patient journey.
 - [ ] Add and verify pagination.
 - [ ] Add and verify the monthly chart.

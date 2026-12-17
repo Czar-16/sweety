@@ -1,8 +1,11 @@
-import { Activity, CalendarDays, Clock3 } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Activity, ArrowRight, CalendarDays, Plus } from 'lucide-react';
 import { SLOT_IDS, SLOTS } from '@sweety/shared';
 import { useAuth } from '../context/auth.js';
 import { useResource } from '../hooks/useResource.js';
 import { useSelectedDate } from '../hooks/useSelectedDate.js';
+import { ReadingDialog } from '../components/ReadingDialog.jsx';
 import { ContentState, DateField, EmptyState, SlotList, StatsGrid } from '../components/Tracker.jsx';
 import { datePath, formatDate } from '../utils/dates.js';
 
@@ -11,6 +14,19 @@ export function Dashboard() {
   const { date, setDate, today } = useSelectedDate();
   const daily = useResource(datePath('/reports/daily', date));
   const history = useResource('/readings');
+  const [operation, setOperation] = useState(null);
+  const [notice, setNotice] = useState('');
+  function open(operation) {
+    setNotice('');
+    setOperation(operation);
+  }
+  function complete(message, reading) {
+    setOperation(null);
+    setNotice(message);
+    if (reading && reading.date !== date) setDate(reading.date);
+    daily.refresh();
+    history.refresh();
+  }
   const firstName = account.user.name.split(/\s+/)[0];
   const count = daily.data?.stats.count;
   const readings = daily.data?.readings ?? [];
@@ -21,9 +37,12 @@ export function Dashboard() {
         <h1>Hello, {firstName}.</h1>
         <p className="page-subtitle">{formatDate(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
       </div>
-      <div className="page-actions"><DateField date={date} today={today} onChange={setDate} /></div>
+      <div className="page-actions"><DateField date={date} today={today} onChange={setDate} />
+        <button className="button primary" onClick={() => open({ type: 'add' })}><Plus size={18} aria-hidden="true" /> Add reading</button>
+      </div>
     </header>
 
+    {notice && <p className="notice success-notice" role="status">{notice}</p>}
     <section className="progress-panel" aria-labelledby="daily-progress-title">
       <div className="progress-summary">
         <span className="progress-icon"><Activity size={24} aria-hidden="true" /></span>
@@ -45,10 +64,10 @@ export function Dashboard() {
           <div><h2 id="schedule-title">Daily time slots</h2><p>One reading per time slot</p></div>
           <CalendarDays size={20} aria-hidden="true" />
         </div>
-        <ContentState resource={daily}>{({ readings }) => <SlotList readings={readings} />}</ContentState>
+        <ContentState resource={daily}>{({ readings }) => <SlotList readings={readings} onAdd={(timeSlot) => open({ type: 'add', timeSlot })} onEdit={(reading) => open({ type: 'edit', reading })} />}</ContentState>
       </section>
       <section className="panel" aria-labelledby="recent-title">
-        <div className="panel-heading"><div><h2 id="recent-title">Recent readings</h2><p>Your latest entries</p></div><Clock3 size={20} aria-hidden="true" /></div>
+        <div className="panel-heading"><div><h2 id="recent-title">Recent readings</h2><p>Your latest entries</p></div><Link className="panel-link" to={datePath('/readings', date)}>View history <ArrowRight size={15} aria-hidden="true" /></Link></div>
         <ContentState resource={history}>{(items) => items.length ? (
           <ul className="recent-list">
             {items.slice(0, 4).map((reading) => <li key={reading.id}>
@@ -61,5 +80,6 @@ export function Dashboard() {
         ) : <EmptyState title="No readings yet">Your recorded readings will appear here.</EmptyState>}</ContentState>
       </section>
     </div>
+    {operation && <ReadingDialog operation={operation} date={date} today={today} onCancel={() => setOperation(null)} onComplete={complete} />}
   </>;
 }

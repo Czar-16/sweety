@@ -1,10 +1,13 @@
 import { useState } from 'react';
-import { LayoutDashboard, LogOut } from 'lucide-react';
+import { LayoutDashboard, ListChecks, LogOut } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/auth.js';
 import { Brand } from './Brand.jsx';
 
-const navigation = [{ to: '/', name: 'Overview', icon: LayoutDashboard }];
+const navigation = [
+  { to: '/', name: 'Overview', icon: LayoutDashboard },
+  { to: '/readings', name: 'Readings', icon: ListChecks },
+];
 
 export function AppShell() {
   const { account, logout } = useAuth();

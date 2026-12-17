@@ -25,10 +25,10 @@ git ls-remote origin refs/heads/main
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: docs: record the verified dashboard checkpoint
+Checkpoint commit: feat: integrate glucose reading forms and history
 
-Overview is complete with stats, daily progress, four slots, date selection and recent history. The prior dashboard commit pushed successfully. Playwright verified sign-in, empty data, and URL-backed date navigation. Backend: 33 passed. Lint and production build passed.
+Dashboard and history now support adding, editing, and deleting readings with labeled forms, exact validation, confirmation, and feedback. Real Chrome verified missing and decimal errors, successful creation, editing, deletion, and empty history. Backend: 33 passed. Lint and build passed.
 
-Last verified remote commit before this milestone: 2d2ccb5babcd2b66dd897a72dee96a0b902604ec. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: b18adde1d34385cb616eba443e2c689b19e9dbf1. Use the commands above to verify the commit containing this update.
 
-Next: Add reading create, edit, delete, and history UI.
+Next: Add the report navigation, exact ranges, daily breakdown, and empty states.

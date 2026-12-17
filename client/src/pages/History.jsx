@@ -1,0 +1,53 @@
+import { useState } from 'react';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { SLOTS } from '@sweety/shared';
+import { ReadingDialog } from '../components/ReadingDialog.jsx';
+import { ContentState, EmptyState } from '../components/Tracker.jsx';
+import { useSelectedDate } from '../hooks/useSelectedDate.js';
+import { useResource } from '../hooks/useResource.js';
+import { formatDate } from '../utils/dates.js';
+
+export function History() {
+  const { date, today } = useSelectedDate();
+  const history = useResource('/readings');
+  const [operation, setOperation] = useState(null);
+  const [notice, setNotice] = useState('');
+  const open = (operation) => {
+    setNotice('');
+    setOperation(operation);
+  };
+
+  function complete(message) {
+    setOperation(null);
+    setNotice(message);
+    history.refresh();
+  }
+
+  return <>
+    <header className="page-header">
+      <div><h1>Reading history</h1><p className="page-subtitle">View and manage your recorded glucose readings.</p></div>
+      <button className="button primary" onClick={() => open({ type: 'add' })}><Plus size={18} aria-hidden="true" /> Add reading</button>
+    </header>
+    {notice && <p className="notice success-notice" role="status">{notice}</p>}
+    <section className="panel" aria-label="Recorded readings">
+      <ContentState resource={history}>{(readings) => readings.length ? (
+        <table className="history-table">
+          <thead><tr><th scope="col">Date</th><th scope="col">Time slot</th><th scope="col">Glucose</th><th scope="col"><span className="visually-hidden">Actions</span></th></tr></thead>
+          <tbody>{readings.map((reading) => {
+            const label = `${SLOTS[reading.timeSlot]} reading on ${formatDate(reading.date)}`;
+            return <tr key={reading.id}>
+              <td><time dateTime={reading.date}>{formatDate(reading.date, { day: 'numeric', month: 'short', year: 'numeric' })}</time></td>
+              <td>{SLOTS[reading.timeSlot]}</td>
+              <td className="slot-value">{reading.glucoseValue} <small>mg/dL</small></td>
+              <td><div className="row-actions">
+                <button type="button" className="icon-button" aria-label={`Edit ${label}`} onClick={() => open({ type: 'edit', reading })}><Pencil size={17} aria-hidden="true" /></button>
+                <button type="button" className="icon-button remove-button" aria-label={`Delete ${label}`} onClick={() => open({ type: 'delete', reading })}><Trash2 size={17} aria-hidden="true" /></button>
+              </div></td>
+            </tr>;
+          })}</tbody>
+        </table>
+      ) : <EmptyState title="No readings yet">Add a reading to start building your history.</EmptyState>}</ContentState>
+    </section>
+    {operation && <ReadingDialog operation={operation} date={date} today={today} onCancel={() => setOperation(null)} onComplete={complete} />}
+  </>;
+}

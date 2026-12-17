@@ -33,10 +33,10 @@ On this workspace the ignored `.env` already points to two separate Docker datab
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: paginate reading history with stable ordering
+Checkpoint commit: feat: chart previous-month daily glucose averages
 
-The reading list returns limit, page, total and totalPages metadata from one SQL snapshot. History has URL-backed Previous and Next controls, and the dashboard requests four rows. Chrome verified paging forward and back against the populated demo. Backend: 39 passed. Lint and build passed.
+Monthly reports include one rounded aggregate per recorded day. The responsive Recharts line uses gaps for missing days and has an accessible data table. Playwright verified the chart and data table on the seeded report at desktop and phone widths. Backend: 40 passed. Lint and build passed.
 
-Last verified remote commit before this milestone: e9d2cb05bbc2f2929ae5b843f7088b4d1e932182. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 217300c33ffae98d7537aea0be650bb622690960. Use the commands above to verify the commit containing this update.
 
-Next: Add the previous-month daily-average Recharts visualization and accessible data view.
+Next: Package the built frontend and API with a persistent Compose database, startup migrations, and health checks.

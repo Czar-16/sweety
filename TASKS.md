@@ -13,7 +13,7 @@
 - [x] Integrate daily, month-to-date, and previous-month report views.
 - [x] Seed demo data, document setup, and verify the core patient journey.
 - [x] Add and verify pagination.
-- [ ] Add and verify the monthly chart.
+- [x] Add and verify the monthly chart.
 - [ ] Build and verify Docker Compose packaging.
 - [ ] Add and verify reading form tests.
 - [ ] Evaluate Redis caching, BullMQ reminders, and assigned-patient doctor access.
@@ -21,4 +21,4 @@
 - [ ] Verify the remote and prepare the submission report.
 
 <!-- latest milestone -->
-Latest completed milestone: feat: paginate reading history with stable ordering
+Latest completed milestone: feat: chart previous-month daily glucose averages

@@ -57,7 +57,7 @@ Vitest and Supertest exercise the real Express API against PostgreSQL. Each suit
 
 ## Architecture and schema
 
-React, Vite, React Router, Lucide, and Tailwind CSS render the client. Requests use relative `/api` URLs. Express validates inputs and reads the account identity from a server-side session. The `pg` pool sends parameterized SQL to PostgreSQL. PostgreSQL provides constraints, ownership filters, and aggregation.
+React, Vite, React Router, Lucide, Tailwind CSS, and Recharts render the client. Requests use relative `/api` URLs. Express validates inputs and reads the account identity from a server-side session. The `pg` pool sends parameterized SQL to PostgreSQL. PostgreSQL provides constraints, ownership filters, and aggregation.
 
 | Location | Responsibility |
 | --- | --- |
@@ -90,6 +90,7 @@ Successful JSON responses use `{ "data": ... }`. Errors use `{ "error": { "code"
 | `GET /api/health` | 200 if PostgreSQL responds, otherwise 503. |
 
 History is ordered by date descending, then by reading ID descending. Page size defaults to 20 and accepts 1–100. Pagination metadata contains `page`, `limit`, `total`, and `totalPages`.
+The Monthly report includes a trend with the average and count for each recorded day. The chart leaves gaps for days without readings and has a keyboard-accessible data table.
 
 ### Validation and reports
 

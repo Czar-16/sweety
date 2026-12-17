@@ -1,9 +1,12 @@
+import { lazy, Suspense } from 'react';
 import { CalendarRange } from 'lucide-react';
 import { Navigate, NavLink, useParams } from 'react-router-dom';
 import { ContentState, DateField, EmptyState, SlotList, StatsGrid } from '../components/Tracker.jsx';
 import { useResource } from '../hooks/useResource.js';
 import { useSelectedDate } from '../hooks/useSelectedDate.js';
 import { datePath, formatDate } from '../utils/dates.js';
+
+const MonthlyChart = lazy(() => import('../components/MonthlyChart.jsx'));
 
 const reports = [
   { type: 'daily', label: 'Daily' },
@@ -24,7 +27,11 @@ function ReportContent({ type, date }) {
       <StatsGrid stats={data.stats} />
       {data.stats.count === 0 ? <section className="panel">
         <EmptyState title="No readings in this period">Choose another date to view a different period.</EmptyState>
-      </section> : type === 'daily' && <section className="panel" aria-labelledby="breakdown-title">
+      </section> : type === 'monthly' ? (
+        <Suspense fallback={<p className="content-state" role="status">Loading chart…</p>}>
+          <MonthlyChart trend={data.trend} range={data.range} />
+        </Suspense>
+      ) : type === 'daily' && <section className="panel" aria-labelledby="breakdown-title">
         <div className="panel-heading"><h2 id="breakdown-title">Daily breakdown</h2></div>
         <SlotList readings={data.readings} />
       </section>}

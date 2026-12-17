@@ -2,7 +2,7 @@
 
 ## Assignment
 
-Kenpath's Junior Full Stack Developer assignment is due 18 December 2026. Build Sweety with JavaScript, React/Vite/React Router, Lucide, Recharts, Express, bcrypt, PostgreSQL/pg and SQL migrations, Vitest/Supertest/React Testing Library, Docker and Compose.
+Kenpath's Junior Full Stack Developer assignment is due 18 December 2026. Build Sweety with JavaScript, React/Vite/React Router, Tailwind CSS, Lucide, Recharts, Express, bcrypt, PostgreSQL/pg and SQL migrations, Vitest/Supertest/React Testing Library, Docker and Compose.
 
 Patients register, sign in and out, and can access only their own readings and reports. Readings support create, view, edit, and delete in four slots (Morning (fasting), After breakfast, After lunch, After dinner). Use exact errors “Please enter a glucose value.”, “Value must be between 40 and 600 mg/dl.”, “You already have an After lunch reading for this date.”, “You can add only 4 readings per day.”, and “Date cannot be in the future.” Validate real calendar dates, reject invalid slots, and enforce the slot and range constraints in PostgreSQL. Reports show highest, lowest, average to one decimal place, and count, with an empty state and a daily slot breakdown. Daily uses the selected date, month-to-date uses the month start through the selected date, and Monthly uses the full preceding calendar month.
 
@@ -33,10 +33,10 @@ On this workspace the ignored `.env` already points to two separate Docker datab
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: docs: document verified core setup and API contracts
+Checkpoint commit: refactor: convert frontend styling to Tailwind CSS
 
-Required functionality is working and verified with fictional data. README has local setup, database and test instructions, demo access, API, report rules, and current architecture. Production Express startup, health and a direct report route were smoke-tested. Backend: 33 passed. Lint and build passed.
+Tailwind CSS 4.3.5 and the official Vite plugin now power the frontend. Converted layout, responsive state rules, and component primitives to Tailwind with shared theme tokens. Playwright verified the dashboard and keyboard-dismissable reading dialog at 1440, 390, and 320 pixels without horizontal overflow. Backend: 33 passed. Lint and build passed.
 
-Last verified remote commit before this milestone: b62c56d58857be8d9a31064807c92f09ee0798ee. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: da9867a14a0d0c830f7b86f39cd635cfb1131e94. Use the commands above to verify the commit containing this update.
 
-Next: Add stable, validated SQL history pagination and browser controls.
+Next: Implement reading history pagination and then the monthly chart.

@@ -35,43 +35,43 @@ export function Dashboard() {
     <header className="page-header">
       <div>
         <h1>Hello, {firstName}.</h1>
-        <p className="page-subtitle">{formatDate(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
+        <p className="mt-1.5 text-[.94rem] text-muted">{formatDate(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
       </div>
-      <div className="page-actions"><DateField date={date} today={today} onChange={setDate} />
+      <div className="flex flex-wrap items-center gap-2.5"><DateField date={date} today={today} onChange={setDate} />
         <button className="button primary" onClick={() => open({ type: 'add' })}><Plus size={18} aria-hidden="true" /> Add reading</button>
       </div>
     </header>
 
     {notice && <p className="notice success-notice" role="status">{notice}</p>}
-    <section className="progress-panel" aria-labelledby="daily-progress-title">
-      <div className="progress-summary">
-        <span className="progress-icon"><Activity size={24} aria-hidden="true" /></span>
+    <section className="mb-5 grid grid-cols-[1fr_minmax(190px,.62fr)] items-center gap-[22px] rounded-[15px] border border-[#cee3d5] bg-[#e6f2e9] p-[23px] max-[650px]:mb-3.5 max-[650px]:grid-cols-1 max-[650px]:gap-[15px] max-[650px]:p-4" aria-labelledby="daily-progress-title">
+      <div className="flex min-w-0 items-center gap-3.5 [&_h2]:text-xl [&_h2]:tracking-[-.035em] [&_p]:mt-1 [&_p]:text-[.84rem] [&_p]:text-muted">
+        <span className="grid size-[46px] shrink-0 place-items-center rounded-xl bg-teal text-[#e5f5e9]"><Activity size={24} aria-hidden="true" /></span>
         <div><h2 id="daily-progress-title">Daily progress</h2><p>{date === today ? 'Today’s scheduled time slots' : `Scheduled time slots for ${formatDate(date, { day: 'numeric', month: 'short' })}`}</p></div>
       </div>
-      <div className="progress-content">
+      <div className="text-[.84rem] text-muted [&_strong]:text-xl [&_strong]:text-ink">
         <p><strong>{count ?? '—'}</strong> / {SLOT_IDS.length} readings recorded</p>
-        <div className="progress-steps" role={count == null ? undefined : 'progressbar'} aria-label="Readings recorded" aria-valuemin={0} aria-valuemax={SLOT_IDS.length} aria-valuenow={count}>
-          {SLOT_IDS.map((slot) => <span key={slot} className={readings.some(({ timeSlot }) => timeSlot === slot) ? 'filled' : ''} />)}
+        <div className="mt-2 grid grid-cols-4 gap-1.5" role={count == null ? undefined : 'progressbar'} aria-label="Readings recorded" aria-valuemin={0} aria-valuemax={SLOT_IDS.length} aria-valuenow={count}>
+          {SLOT_IDS.map((slot) => <span key={slot} className={`h-[7px] rounded-full ${readings.some(({ timeSlot }) => timeSlot === slot) ? 'bg-teal' : 'bg-[#c5dbcc]'}`} />)}
         </div>
       </div>
     </section>
 
     <StatsGrid stats={daily.data?.stats} />
 
-    <div className="dashboard-panels">
+    <div className="grid grid-cols-[minmax(0,1.16fr)_minmax(0,.84fr)] gap-4 max-[650px]:grid-cols-1">
       <section className="panel" aria-labelledby="schedule-title">
         <div className="panel-heading">
           <div><h2 id="schedule-title">Daily time slots</h2><p>One reading per time slot</p></div>
-          <Link className="panel-link" to={datePath('/reports/daily', date)}>Daily report <ArrowRight size={15} aria-hidden="true" /></Link>
+          <Link className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs font-extrabold text-teal no-underline hover:underline" to={datePath('/reports/daily', date)}>Daily report <ArrowRight size={15} aria-hidden="true" /></Link>
         </div>
         <ContentState resource={daily}>{({ readings }) => <SlotList readings={readings} onAdd={(timeSlot) => open({ type: 'add', timeSlot })} onEdit={(reading) => open({ type: 'edit', reading })} />}</ContentState>
       </section>
       <section className="panel" aria-labelledby="recent-title">
-        <div className="panel-heading"><div><h2 id="recent-title">Recent readings</h2><p>Your latest entries</p></div><Link className="panel-link" to={datePath('/readings', date)}>View history <ArrowRight size={15} aria-hidden="true" /></Link></div>
+        <div className="panel-heading"><div><h2 id="recent-title">Recent readings</h2><p>Your latest entries</p></div><Link className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs font-extrabold text-teal no-underline hover:underline" to={datePath('/readings', date)}>View history <ArrowRight size={15} aria-hidden="true" /></Link></div>
         <ContentState resource={history}>{(items) => items.length ? (
-          <ul className="recent-list">
+          <ul className="divide-y divide-[#e9f0ec] px-[17px] [&>li]:flex [&>li]:min-h-[62px] [&>li]:items-center [&>li]:justify-between [&>li]:gap-2.5 [&>li]:py-2">
             {items.slice(0, 4).map((reading) => <li key={reading.id}>
-              <span className="recent-details"><strong>{SLOTS[reading.timeSlot]}</strong>
+              <span className="grid gap-0.5 text-xs text-muted [&>strong]:text-sm [&>strong]:text-ink"><strong>{SLOTS[reading.timeSlot]}</strong>
                 <span>{formatDate(reading.date, { day: 'numeric', month: 'short', year: 'numeric' })}</span>
               </span>
               <strong className="slot-value">{reading.glucoseValue} <small>mg/dL</small></strong>

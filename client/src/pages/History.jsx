@@ -25,23 +25,23 @@ export function History() {
 
   return <>
     <header className="page-header">
-      <div><h1>Reading history</h1><p className="page-subtitle">View and manage your recorded glucose readings.</p></div>
+      <div><h1>Reading history</h1><p className="mt-1.5 text-[.94rem] text-muted">View and manage your recorded glucose readings.</p></div>
       <button className="button primary" onClick={() => open({ type: 'add' })}><Plus size={18} aria-hidden="true" /> Add reading</button>
     </header>
     {notice && <p className="notice success-notice" role="status">{notice}</p>}
     <section className="panel" aria-label="Recorded readings">
       <ContentState resource={history}>{(readings) => readings.length ? (
         <table className="history-table">
-          <thead><tr><th scope="col">Date</th><th scope="col">Time slot</th><th scope="col">Glucose</th><th scope="col"><span className="visually-hidden">Actions</span></th></tr></thead>
+          <thead><tr><th scope="col">Date</th><th scope="col">Time slot</th><th scope="col">Glucose</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{readings.map((reading) => {
             const label = `${SLOTS[reading.timeSlot]} reading on ${formatDate(reading.date)}`;
             return <tr key={reading.id}>
               <td><time dateTime={reading.date}>{formatDate(reading.date, { day: 'numeric', month: 'short', year: 'numeric' })}</time></td>
               <td>{SLOTS[reading.timeSlot]}</td>
               <td className="slot-value">{reading.glucoseValue} <small>mg/dL</small></td>
-              <td><div className="row-actions">
+              <td><div className="flex justify-end max-[550px]:flex-col max-[550px]:items-end">
                 <button type="button" className="icon-button" aria-label={`Edit ${label}`} onClick={() => open({ type: 'edit', reading })}><Pencil size={17} aria-hidden="true" /></button>
-                <button type="button" className="icon-button remove-button" aria-label={`Delete ${label}`} onClick={() => open({ type: 'delete', reading })}><Trash2 size={17} aria-hidden="true" /></button>
+                <button type="button" className="icon-button hover:bg-[#fcf0ee] hover:text-negative" aria-label={`Delete ${label}`} onClick={() => open({ type: 'delete', reading })}><Trash2 size={17} aria-hidden="true" /></button>
               </div></td>
             </tr>;
           })}</tbody>

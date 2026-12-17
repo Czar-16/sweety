@@ -8,8 +8,8 @@ import { Dashboard } from './pages/Dashboard.jsx';
 
 function SessionBoundary({ protectedRoute = false }) {
   const { account, error, retry } = useAuth();
-  if (error) return <main className="center-state"><p role="alert">{error}</p><button className="button secondary" onClick={retry}>Try again</button></main>;
-  if (account === undefined) return <main className="center-state" role="status">Loading Sweety…</main>;
+  if (error) return <main className="grid min-h-[70vh] place-content-center justify-items-center gap-3.5 p-6 text-center"><p role="alert">{error}</p><button className="button secondary" onClick={retry}>Try again</button></main>;
+  if (account === undefined) return <main className="grid min-h-[70vh] place-content-center justify-items-center gap-3.5 p-6 text-center" role="status">Loading Sweety…</main>;
   if (protectedRoute && !account) return <Navigate to="/login" replace />;
   if (!protectedRoute && account) return <Navigate to="/" replace />;
   return <Outlet />;

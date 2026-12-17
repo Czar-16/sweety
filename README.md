@@ -57,7 +57,7 @@ Vitest and Supertest exercise the real Express API against PostgreSQL. Each suit
 
 ## Architecture and schema
 
-React, Vite, React Router, Lucide, and CSS render the client. Requests use relative `/api` URLs. Express validates inputs and reads the account identity from a server-side session. The `pg` pool sends parameterized SQL to PostgreSQL. PostgreSQL provides constraints, ownership filters, and aggregation.
+React, Vite, React Router, Lucide, and Tailwind CSS render the client. Requests use relative `/api` URLs. Express validates inputs and reads the account identity from a server-side session. The `pg` pool sends parameterized SQL to PostgreSQL. PostgreSQL provides constraints, ownership filters, and aggregation.
 
 | Location | Responsibility |
 | --- | --- |

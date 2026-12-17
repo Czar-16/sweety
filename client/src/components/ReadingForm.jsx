@@ -51,7 +51,7 @@ export function ReadingForm({ initial, today, onSave, onCancel, onBusy = () => {
     return errors[name] && <span role="alert" className="field-error" id={`reading-${name}-error`}>{errors[name]}</span>;
   }
 
-  return <form className="form-stack reading-form" onSubmit={submit} noValidate>
+  return <form className="form-stack" onSubmit={submit} noValidate>
     <div className="field">
       <label htmlFor="reading-date">Date</label>
       <input type="date" max={today} {...props('date')} />
@@ -71,7 +71,7 @@ export function ReadingForm({ initial, today, onSave, onCancel, onBusy = () => {
       {fieldError('glucoseValue')}
     </div>
     {notice && <p className="notice error-notice" role="alert">{notice}</p>}
-    <div className="dialog-actions">
+    <div className="flex flex-wrap justify-end gap-2">
       <button type="button" className="button secondary" onClick={onCancel} disabled={saving}>Cancel</button>
       <button className="button primary" type="submit" disabled={saving}>
         {saving ? 'Saving…' : editing ? 'Save changes' : 'Save reading'}

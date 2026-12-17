@@ -15,11 +15,11 @@ function ReportContent({ type, date }) {
   const report = useResource(datePath(`/reports/${type}`, date));
   return <ContentState resource={report}>{(data) => {
     const { startDate, endDate } = data.range;
-    return <div className="report-data">
-      <div className="report-range">
+    return <div className="mt-4">
+      <div className="mb-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm font-bold text-ink [&>svg]:text-teal">
         <CalendarRange size={18} aria-hidden="true" />
         <span>{formatDate(startDate)}{startDate !== endDate && <> – {formatDate(endDate)}</>}</span>
-        {type === 'monthly' && <span className="period-note">Previous calendar month</span>}
+        {type === 'monthly' && <span className="rounded-md bg-[#e8f3eb] px-2 py-1 text-xs text-teal">Previous calendar month</span>}
       </div>
       <StatsGrid stats={data.stats} />
       {data.stats.count === 0 ? <section className="panel">
@@ -39,11 +39,11 @@ export function Reports() {
 
   return <>
     <header className="page-header">
-      <div><h1>Glucose reports</h1><p className="page-subtitle">Review readings by date range.</p></div>
-      <div className="page-actions"><DateField date={date} today={today} onChange={setDate} /></div>
+      <div><h1>Glucose reports</h1><p className="mt-1.5 text-[.94rem] text-muted">Review readings by date range.</p></div>
+      <div className="flex flex-wrap items-center gap-2.5"><DateField date={date} today={today} onChange={setDate} /></div>
     </header>
-    <nav className="report-nav" aria-label="Report periods">
-      {reports.map(({ type, label }) => <NavLink key={type} to={datePath(`/reports/${type}`, date)}>{label}</NavLink>)}
+    <nav className="flex w-fit max-w-full flex-wrap gap-1 rounded-xl border border-[#d9e7df] bg-[#e8f1eb] p-1" aria-label="Report periods">
+      {reports.map(({ type, label }) => <NavLink className="grid min-h-11 place-items-center rounded-lg px-3.5 py-2 text-sm font-bold text-muted no-underline hover:text-teal aria-[current=page]:bg-white aria-[current=page]:text-deep aria-[current=page]:shadow-sm max-[380px]:px-2.5" key={type} to={datePath(`/reports/${type}`, date)}>{label}</NavLink>)}
     </nav>
     <ReportContent type={type} date={date} />
   </>;

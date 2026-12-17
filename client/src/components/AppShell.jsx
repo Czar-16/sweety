@@ -31,31 +31,31 @@ export function AppShell() {
     }
   }
 
-  return <div className="app-shell">
-    <a className="skip-link" href="#main-content">Skip to content</a>
-    <aside className="sidebar">
-      <div className="sidebar-top">
-        <Link to="/" className="brand-link" aria-label="Sweety overview"><Brand /></Link>
-        <p className="brand-subtitle">Blood Glucose Tracker</p>
+  return <div className="grid min-h-svh grid-cols-[230px_minmax(0,1fr)] max-[1090px]:grid-cols-[184px_minmax(0,1fr)] max-[820px]:grid-cols-1">
+    <a className="fixed top-2 left-2 z-20 -translate-y-[160%] rounded-lg bg-white px-4 py-3 focus:translate-y-0" href="#main-content">Skip to content</a>
+    <aside className="flex min-h-svh flex-col border-r border-edge bg-white px-[17px] pt-[23px] pb-[18px] max-[820px]:grid max-[820px]:min-h-0 max-[820px]:grid-cols-[1fr_auto] max-[820px]:items-center max-[820px]:gap-1.5 max-[820px]:border-r-0 max-[820px]:border-b max-[820px]:py-2">
+      <div className="px-3.5 pt-1 pb-6 max-[820px]:p-0">
+        <Link to="/" className="inline-flex rounded-lg no-underline" aria-label="Sweety overview"><Brand /></Link>
+        <p className="mt-2 text-xs text-muted max-[820px]:hidden">Blood Glucose Tracker</p>
       </div>
-      <nav className="workspace-nav" aria-label="Main navigation">
+      <nav className="grid gap-1.5 max-[820px]:col-span-full max-[820px]:grid-cols-3 max-[820px]:gap-1" aria-label="Main navigation">
         {navigation.map(({ to, name, icon: Icon }) => (
-          <NavLink end={to === '/'} key={to} to={date ? datePath(to, date) : to}>
+          <NavLink className="flex min-h-11 items-center gap-2.5 rounded-[9px] px-3 py-2 text-sm font-bold text-muted no-underline hover:bg-mint hover:text-deep aria-[current=page]:bg-mint aria-[current=page]:text-deep max-[820px]:justify-center max-[820px]:gap-1 max-[820px]:px-1 max-[820px]:text-xs" end={to === '/'} key={to} to={date ? datePath(to, date) : to}>
             <Icon size={18} aria-hidden="true" /> <span>{name}</span>
           </NavLink>
         ))}
       </nav>
-      <div className="sidebar-user">
-        <div className="sidebar-profile">
-          <div className="avatar" aria-hidden="true">{initials}</div>
-          <span className="profile-name" title={user.name}>{user.name}</span>
+      <div className="mt-auto flex items-center justify-between gap-1 border-t border-edge pt-3 max-[820px]:col-start-2 max-[820px]:row-start-1 max-[820px]:m-0 max-[820px]:border-0 max-[820px]:p-0">
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="grid size-[34px] shrink-0 place-items-center rounded-full bg-[#e2f0e8] text-xs font-extrabold text-teal" aria-hidden="true">{initials}</div>
+          <span className="truncate text-[.81rem] font-bold text-ink max-[820px]:hidden" title={user.name}>{user.name}</span>
         </div>
-        <button className="icon-button signout-button" aria-label="Sign out" title="Sign out" disabled={signingOut} onClick={signOut}>
+        <button className="icon-button" aria-label="Sign out" title="Sign out" disabled={signingOut} onClick={signOut}>
           <LogOut size={18} aria-hidden="true" />
         </button>
       </div>
-      {error && <p className="notice error-notice sidebar-error" role="alert">{error}</p>}
+      {error && <p className="notice error-notice mt-1 max-[820px]:col-span-full" role="alert">{error}</p>}
     </aside>
-    <main id="main-content" className="app-main" tabIndex={-1}><div className="screen"><Outlet /></div></main>
+    <main id="main-content" className="min-w-0" tabIndex={-1}><div className="mx-auto max-w-[1320px] p-[clamp(21px,4vw,52px)] max-[1090px]:p-6 max-[650px]:px-4 max-[650px]:py-5"><Outlet /></div></main>
   </div>;
 }

@@ -25,10 +25,10 @@ git ls-remote origin refs/heads/main
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: integrate glucose reading forms and history
+Checkpoint commit: feat: integrate report views and calendar date navigation
 
-Dashboard and history now support adding, editing, and deleting readings with labeled forms, exact validation, confirmation, and feedback. Real Chrome verified missing and decimal errors, successful creation, editing, deletion, and empty history. Backend: 33 passed. Lint and build passed.
+All required browser features are wired. The report tabs show exact ranges, real statistics, a daily schedule, and an empty state. Playwright confirmed daily 15 October, month-to-date 1–15 October, and previous month 1–30 September. Backend: 33 passed. Lint and build passed. Demo seed and documentation are still pending.
 
-Last verified remote commit before this milestone: b18adde1d34385cb616eba443e2c689b19e9dbf1. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 3bdbac7a51e1c25b3b0c0fbb6b020947e04ce169. Use the commands above to verify the commit containing this update.
 
-Next: Add the report navigation, exact ranges, daily breakdown, and empty states.
+Next: Seed a repeatable fictional patient and verify the complete core with sample readings.

@@ -10,7 +10,7 @@
 - [x] Build authentication pages and protected navigation.
 - [x] Build the dashboard overview and date selector.
 - [x] Integrate reading history and management forms.
-- [ ] Integrate daily, month-to-date, and previous-month report views.
+- [x] Integrate daily, month-to-date, and previous-month report views.
 - [ ] Seed demo data, document setup, and verify the core patient journey.
 - [ ] Add and verify pagination.
 - [ ] Add and verify the monthly chart.
@@ -21,4 +21,4 @@
 - [ ] Verify the remote and prepare the submission report.
 
 <!-- latest milestone -->
-Latest completed milestone: feat: integrate glucose reading forms and history
+Latest completed milestone: feat: integrate report views and calendar date navigation

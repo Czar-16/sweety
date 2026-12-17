@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Activity, ArrowRight, CalendarDays, Plus } from 'lucide-react';
+import { Activity, ArrowRight, Plus } from 'lucide-react';
 import { SLOT_IDS, SLOTS } from '@sweety/shared';
 import { useAuth } from '../context/auth.js';
 import { useResource } from '../hooks/useResource.js';
@@ -62,7 +62,7 @@ export function Dashboard() {
       <section className="panel" aria-labelledby="schedule-title">
         <div className="panel-heading">
           <div><h2 id="schedule-title">Daily time slots</h2><p>One reading per time slot</p></div>
-          <CalendarDays size={20} aria-hidden="true" />
+          <Link className="panel-link" to={datePath('/reports/daily', date)}>Daily report <ArrowRight size={15} aria-hidden="true" /></Link>
         </div>
         <ContentState resource={daily}>{({ readings }) => <SlotList readings={readings} onAdd={(timeSlot) => open({ type: 'add', timeSlot })} onEdit={(reading) => open({ type: 'edit', reading })} />}</ContentState>
       </section>

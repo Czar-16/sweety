@@ -195,3 +195,15 @@ p { line-height: 1.55; }
   .row-actions { flex-direction: column; align-items: flex-end; }
   .row-actions .icon-button { min-height: 38px; }
 }
+
+.report-nav { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px; width: fit-content; max-width: 100%; background: #e8f1eb; border: 1px solid #d9e7df; border-radius: 11px; }
+.report-nav a { display: grid; place-items: center; padding: 8px 14px; min-height: 44px; color: var(--muted); text-decoration: none; font-size: .87rem; font-weight: 750; border-radius: 8px; }
+.report-nav a[aria-current="page"] { background: #fff; color: var(--dark); box-shadow: 0 1px 3px #244b3518; }
+.report-nav a:hover { color: var(--green); }
+.report-data { margin-top: 17px; }
+.report-range { display: flex; flex-wrap: wrap; gap: 6px 9px; align-items: center; margin-bottom: 15px; color: var(--ink); font-size: .92rem; font-weight: 760; }
+.report-range svg { color: var(--green); }
+.period-note { padding: 4px 8px; border-radius: 6px; background: #e8f3eb; color: var(--green); font-size: .73rem; }
+@media (max-width: 380px) {
+  .report-nav a { padding-inline: 9px; }
+}

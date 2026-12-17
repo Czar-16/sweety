@@ -3,6 +3,7 @@ import { useAuth } from './context/auth.js';
 import { AuthPage } from './pages/AuthPage.jsx';
 import { AppShell } from './components/AppShell.jsx';
 import { History } from './pages/History.jsx';
+import { Reports } from './pages/Reports.jsx';
 import { Dashboard } from './pages/Dashboard.jsx';
 
 function SessionBoundary({ protectedRoute = false }) {
@@ -24,6 +25,7 @@ export function App() {
       <Route element={<AppShell />}>
         <Route index element={<Dashboard />} />
         <Route path="readings" element={<History />} />
+        <Route path="reports/:type?" element={<Reports />} />
       </Route>
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />

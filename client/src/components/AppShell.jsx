@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { LayoutDashboard, ListChecks, LogOut } from 'lucide-react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { ChartNoAxesCombined, LayoutDashboard, ListChecks, LogOut } from 'lucide-react';
+import { Link, NavLink, Outlet, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/auth.js';
+import { datePath } from '../utils/dates.js';
 import { Brand } from './Brand.jsx';
 
 const navigation = [
   { to: '/', name: 'Overview', icon: LayoutDashboard },
   { to: '/readings', name: 'Readings', icon: ListChecks },
+  { to: '/reports', name: 'Reports', icon: ChartNoAxesCombined },
 ];
 
 export function AppShell() {
@@ -14,6 +16,8 @@ export function AppShell() {
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState('');
   const user = account.user;
+  const [parameters] = useSearchParams();
+  const date = parameters.get('date');
   const initials = user.name.trim().split(/\s+/).slice(0, 2).map((part) => Array.from(part)[0]).join('').toUpperCase();
 
   async function signOut() {
@@ -36,7 +40,7 @@ export function AppShell() {
       </div>
       <nav className="workspace-nav" aria-label="Main navigation">
         {navigation.map(({ to, name, icon: Icon }) => (
-          <NavLink end={to === '/'} key={to} to={to}>
+          <NavLink end={to === '/'} key={to} to={date ? datePath(to, date) : to}>
             <Icon size={18} aria-hidden="true" /> <span>{name}</span>
           </NavLink>
         ))}

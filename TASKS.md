@@ -19,8 +19,8 @@
 - [x] Add and verify optional Redis report caching.
 - [x] Add and verify optional BullMQ reminder logging.
 - [x] Add and verify assigned-patient doctor access.
-- [ ] Complete QA, screenshots, learning documentation, and demo script.
-- [ ] Verify the remote and prepare the submission report.
+- [x] Complete QA, screenshots, learning documentation, and demo script.
+- [x] Verify the remote and prepare the submission report.
 
 <!-- latest milestone -->
-Latest completed milestone: fix: improve date errors and keyboard focus in the tracker
+Latest completed milestone: docs: finalize Sweety submission and interview materials

@@ -2,6 +2,19 @@
 
 Sweety helps patients record blood glucose readings throughout the day and review their history. Each account has a private reading log with a daily schedule, editable history, and three calendar-based reports. This is a glucose tracking tool.
 
+## Features
+
+- Accounts with persistent sign-in, private reading history, and sign-out.
+- Four daily glucose slots with add, edit, delete, validation, and progress.
+- Daily, month-to-date, and previous-calendar-month reports with exact dates and an empty state.
+- Read-only doctor reporting for assigned patients.
+
+## Screenshots
+
+![The Sweety desktop dashboard showing a fictional patient’s readings and daily progress](docs/screenshots/dashboard.png)
+
+[Sign-in](docs/screenshots/login.png) · [Add reading](docs/screenshots/add-reading.png) · [Reading history](docs/screenshots/reading-history.png) · [Monthly report](docs/screenshots/monthly-report.png) · [Mobile dashboard](docs/screenshots/dashboard-mobile.png) · [Doctor portal](docs/screenshots/doctor-portal.png)
+
 ## Run locally
 
 You need Node.js 22.12+ (developed on Node.js 24), npm, and PostgreSQL 16+. These two Docker commands start isolated development and test databases. The passwords below are local examples.
@@ -73,7 +86,7 @@ npm run lint
 npm run build
 ```
 
-Vitest and Supertest exercise the real Express API against PostgreSQL. Each suite creates a uniquely named schema in the test database, applies migrations, and drops only its own schema afterward. Development data is unaffected.
+Run just the backend with `npm run test:server` or just the frontend with `npm run test:client`. Vitest and Supertest exercise the real Express API against PostgreSQL. Each suite creates a uniquely named schema in the test database, applies migrations, and drops only its own schema afterward. Development data is unaffected.
 
 ## Architecture and schema
 
@@ -144,6 +157,16 @@ One BullMQ scheduler runs at 00:05 in `APP_TIMEZONE` and checks the preceding ca
 
 Public registration creates patient accounts. The demo seed provisions a fictional doctor assigned to Jamie. Doctor endpoints verify the account role and check the assignment on each request before loading the report or cache. Doctors can use all three report periods in their portal. Assignment management belongs to an administrator with database access, outside the public API.
 
-### Notes and assumptions
+## Completed bonuses
 
-The input range defines acceptable data entry. Sweety presents values and units without clinical classifications. A single configurable calendar timezone defines today across all accounts. Sessions expire after eight hours of inactivity. For deeper implementation notes, see the project guide when completing the final documentation.
+Pagination with validated limits and stable ordering, a Recharts monthly line chart with a data table, Docker Compose, React Testing Library form tests, Redis report caching, BullMQ reminder logging, and assigned-patient doctor reporting.
+
+## Notes and limitations
+
+The input range defines acceptable data entry. Sweety presents values and units without clinical classifications. A single configurable calendar timezone defines today across all accounts. Sessions expire after eight hours of inactivity. Authentication rate limits apply per API process. The Compose package is designed for a local evaluation. Live deployments require HTTPS and their own secret configuration.
+
+With more time, I would add password recovery, audited assignment management, automated browser tests in CI, and per-account timezones. I would also move rate-limit state into shared infrastructure for a multi-instance deployment.
+
+## Learn and demonstrate
+
+[Project guide](docs/PROJECT_GUIDE.md) · [Interview preparation](docs/INTERVIEW_PREPARATION.md) · [2–3 minute demo script](docs/DEMO_SCRIPT.md) · [Development checklist](TASKS.md) · [Session handoff](HANDOFF.md)

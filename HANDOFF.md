@@ -26,17 +26,19 @@ git ls-remote origin refs/heads/main
 
 - `client/src/App.jsx` declares routes. `client/src/pages` contains the views. `client/src/components/ReadingForm.jsx` owns form validation and submission state.
 - `server/src/app.js` registers middleware and routers. `server/src/routes` contains SQL-backed endpoint handlers. `shared/index.js` defines date and validation rules.
-- `server/migrations` defines the PostgreSQL schema. `server/seeds/demo.js` populates fictional history. `server/tests` holds integration tests. README documents bootstrap for a new machine and the public demo login.
+- `server/migrations` holds the base schema, revision trigger, reminder-log table, and doctor assignment schema. `server/seeds/demo.js` provisions fictional patient and doctor accounts. `server/tests` holds integration tests and `client/src/tests` holds React Testing Library tests.
+- `server/src/services/report-cache.js` implements optional caching. `server/src/reminder-worker.js` runs the optional BullMQ job. The migration for reminders works without Redis and the base Compose stack has only the app and PostgreSQL.
+- README documents startup commands and public demo logins. See `docs/PROJECT_GUIDE.md`, `docs/INTERVIEW_PREPARATION.md`, `docs/DEMO_SCRIPT.md`, and `docs/screenshots/` for submission and interview materials.
 
-On this workspace the ignored `.env` already points to two separate Docker databases. Run `docker start sweety-dev-db sweety-test-db` if stopped. Use `npm ci` after a fresh checkout, then `npm run db:migrate`, `npm run db:seed`, and `npm run dev`. Open localhost:5173. For checks run `npm run test:server`, `npm run lint`, and `npm run build`.
+On this workspace the ignored `.env` already points to two separate Docker databases. Run `docker start sweety-dev-db sweety-test-db` if stopped. Use `npm ci` after a fresh checkout, then `npm run db:migrate`, `npm run db:seed`, and `npm run dev`. Open localhost:5173. For checks run `npm test`, `npm run lint`, and `npm run build`. For a self-contained local evaluation use `docker compose up --build --wait` and `docker compose exec -T app npm run db:seed`, then open localhost:8080. See README for local-only environment placeholders and example database commands.
 
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: fix: improve date errors and keyboard focus in the tracker
+Checkpoint commit: docs: finalize Sweety submission and interview materials
 
-The accessibility review found a silent date rejection, lost focus during pagination, and faint input borders. The tracker now explains rejected dates, preserves the published selection, restores focus to stable controls/status, and uses stronger control contrast. The desktop sidebar keeps sign-out available while history scrolls. Real Chrome confirmed future date feedback and focus after keyboard pagination. All seven bonuses are implemented. npm test: 48 backend and 10 frontend passed. Lint, build, and production dependency audit passed.
+Submission-ready. All required patient features and all seven bonuses are complete. Remaining implementation work: none. Known blockers: none. npm test passed with 48 backend and 10 frontend tests, zero failures. Lint, production build, dependency audit, and committed-secret checks passed. Final Compose image started on a fresh volume, applied all four migrations, and seeded 109 fictional readings with zero duplicates on rerun. Playwright verified patient and doctor sign-in on the built app, chart and reports, and mobile CRUD on the dev app. Seven real screenshots and the 2:45 demo script are included. README contains demo credentials and exact run commands. The Compose app on localhost:8080 is available for local review.
 
-Last verified remote commit before this milestone: 0fb04fbd9e2bdf8bc1c4b926a3ebe3f50bbf8acf. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 970f192eaee1629174092e2d59241706caf8451f. Use the commands above to verify the commit containing this update.
 
-Next: Finish checking the final Compose image, review the screenshot and documentation deliverables, and push the submission checkpoint.
+Next: Review the running application and submission materials. Record the walkthrough if desired, then submit the GitHub repository to Kenpath.

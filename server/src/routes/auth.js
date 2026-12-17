@@ -45,7 +45,7 @@ export function authRoutes(pool, config) {
     const hash = await bcrypt.hash(password, rounds);
     const { rows: [user] } = await pool.query(`
       INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3)
-      ON CONFLICT (email) DO NOTHING RETURNING id, name, email
+      ON CONFLICT (email) DO NOTHING RETURNING id, name, email, role
     `, [name, email, hash]);
     if (!user) throw new HttpError(409, 'EMAIL_TAKEN', 'An account already exists for this email.', {
       email: 'An account already exists for this email.',
@@ -57,17 +57,17 @@ export function authRoutes(pool, config) {
   router.post('/login', limit(30), async (req, res) => {
     const { email, password } = credentials(req.body, false);
     const { rows: [record] } = await pool.query(
-      'SELECT id, name, email, password_hash FROM users WHERE email = $1', [email],
+      'SELECT id, name, email, role, password_hash FROM users WHERE email = $1', [email],
     );
     const matches = await bcrypt.compare(password, record?.password_hash ?? dummyHash);
     if (!record || !matches) throw invalidCredentials();
-    const { id, name } = record;
+    const { id, name, role } = record;
     await beginSession(req, id);
-    res.json({ data: { user: { id, name, email }, timeZone: config.timeZone } });
+    res.json({ data: { user: { id, name, email, role }, timeZone: config.timeZone } });
   });
 
   router.get('/me', requireAuth, async (req, res) => {
-    const { rows: [user] } = await pool.query('SELECT id, name, email FROM users WHERE id = $1', [req.session.userId]);
+    const { rows: [user] } = await pool.query('SELECT id, name, email, role FROM users WHERE id = $1', [req.session.userId]);
     if (!user) throw new HttpError(401, 'UNAUTHORIZED', 'Please sign in to continue.');
     res.json({ data: { user, timeZone: config.timeZone } });
   });

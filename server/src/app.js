@@ -1,9 +1,10 @@
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import helmet from 'helmet';
-import { checkWriteOrigin, requireAuth, sessionMiddleware } from './middleware/auth.js';
+import { checkWriteOrigin, requireAuth, requireRole, sessionMiddleware } from './middleware/auth.js';
 import { HttpError, sendError } from './middleware/errors.js';
 import { authRoutes } from './routes/auth.js';
+import { doctorRoutes } from './routes/doctor.js';
 import { readingRoutes } from './routes/readings.js';
 import { reportRoutes } from './routes/reports.js';
 
@@ -33,8 +34,10 @@ export function createApp({ pool, config, redis }) {
 
   app.use('/api', checkWriteOrigin(config.clientOrigin), express.json({ limit: '16kb' }), sessionMiddleware(pool, config));
   app.use('/api/auth', authRoutes(pool, config));
-  app.use('/api/readings', requireAuth, readingRoutes(pool, config));
-  app.use('/api/reports', requireAuth, reportRoutes(pool, config, redis));
+  const patientOnly = [requireAuth, requireRole(pool, 'patient')];
+  app.use('/api/readings', patientOnly, readingRoutes(pool, config));
+  app.use('/api/reports', patientOnly, reportRoutes(pool, config, redis));
+  app.use('/api/doctor', requireAuth, requireRole(pool, 'doctor'), doctorRoutes(pool, config, redis));
   app.use('/api', (req, res, next) => next(new HttpError(404, 'NOT_FOUND', 'API endpoint not found.')));
   app.use(express.static(webDirectory));
   app.get('/{*path}', (req, res, next) => {

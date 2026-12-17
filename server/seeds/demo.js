@@ -6,9 +6,29 @@ import { databaseUrl } from '../src/config/env.js';
 const demo = {
   id: '243e9c73-8600-4bc5-a3bb-424384514a60',
   name: 'Jamie Parker',
+  role: 'patient',
   email: 'demo@sweety.example',
   password: 'SweetyDemo2026!',
 };
+
+const doctor = {
+  id: '14b61246-7f79-4f89-bed4-e1cd84d39727',
+  name: 'Dr. Avery Shah',
+  role: 'doctor',
+  email: 'doctor@sweety.example',
+  password: 'SweetyDoctor2026!',
+};
+
+async function ensureAccount(connection, account, hash) {
+  await connection.query(`
+    INSERT INTO users (id, name, email, password_hash, role) VALUES ($1, $2, $3, $4, $5)
+    ON CONFLICT DO NOTHING
+  `, [account.id, account.name, account.email, hash, account.role]);
+  const { rowCount } = await connection.query(
+    'SELECT 1 FROM users WHERE id = $1 AND email = $2 AND role = $3', [account.id, account.email, account.role],
+  );
+  if (!rowCount) throw new Error('A demo account identity conflicts with an existing account.');
+}
 
 function samples(today) {
   const [year, month, currentDay] = today.split('-').map(Number);
@@ -34,18 +54,15 @@ let pool;
 let connection;
 try {
   pool = createPool(databaseUrl());
-  const hash = await bcrypt.hash(demo.password, 12);
+  const [patientHash, doctorHash] = await Promise.all([demo, doctor].map(({ password }) => bcrypt.hash(password, 12)));
   const readings = samples(todayIn(process.env.APP_TIMEZONE));
   connection = await pool.connect();
   await connection.query('BEGIN');
+  await ensureAccount(connection, demo, patientHash);
+  await ensureAccount(connection, doctor, doctorHash);
   await connection.query(`
-    INSERT INTO users (id, name, email, password_hash) VALUES ($1, $2, $3, $4)
-    ON CONFLICT DO NOTHING
-  `, [demo.id, demo.name, demo.email, hash]);
-  const { rowCount } = await connection.query(
-    'SELECT 1 FROM users WHERE id = $1 AND email = $2', [demo.id, demo.email],
-  );
-  if (!rowCount) throw new Error('The demo account identity conflicts with an existing account.');
+    INSERT INTO doctor_patients (doctor_id, patient_id) VALUES ($1, $2) ON CONFLICT DO NOTHING
+  `, [doctor.id, demo.id]);
   let inserted = 0;
   for (const [date, slot, value] of readings) {
     const result = await connection.query(`
@@ -55,7 +72,7 @@ try {
     inserted += result.rowCount;
   }
   await connection.query('COMMIT');
-  console.log(`Demo patient ready. Inserted ${inserted} fictional readings.`);
+  console.log(`Demo patient and assigned doctor ready. Inserted ${inserted} fictional readings.`);
 } catch (error) {
   if (connection) await connection.query('ROLLBACK');
   console.error('Demo seed failed:', error.message);

@@ -27,7 +27,7 @@ describe('authentication', () => {
     const agent = request.agent(app);
     const registration = await agent.post('/api/auth/register').send(account).expect(201);
     const { user } = registration.body.data;
-    expect(user).toEqual({ id: expect.any(String), name: account.name, email: 'jamie@example.test' });
+    expect(user).toEqual({ id: expect.any(String), name: account.name, email: 'jamie@example.test', role: 'patient' });
     expect(registration.headers['set-cookie'][0]).toMatch(/HttpOnly; SameSite=Lax/i);
     const { rows: [stored] } = await db.pool.query('SELECT password_hash FROM users WHERE id = $1', [user.id]);
     expect(stored.password_hash).not.toEqual(account.password);

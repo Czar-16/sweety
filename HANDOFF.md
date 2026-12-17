@@ -33,10 +33,10 @@ On this workspace the ignored `.env` already points to two separate Docker datab
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: log incomplete days in a BullMQ reminder worker
+Checkpoint commit: feat: restrict doctor reports to assigned patients
 
-Migration 003 adds idempotent reminder logs. The separate worker schedules one 00:05 job in APP_TIMEZONE, selects the prior calendar date and records fewer than four readings without external notifications. Verified a real worker and Redis scheduler with two jobs for the same date yielding one log for the smoke-test patient. npm test: 44 backend and 9 frontend passed. Lint and build passed.
+Migration 004 adds patient/doctor roles and assignment links. The role-scoped API keeps registration patient-only and enforces each assignment before report/cache lookup. The demo seed provisions a fictional doctor. Chrome verified login, assigned patient and chart, and redirect away from patient history. npm test: 48 backend and 9 frontend passed. Lint and build passed.
 
-Last verified remote commit before this milestone: 81081bef7789318e2d7c19e023ad635687800bc6. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 744d153c12c6433375dfea094adf6633c08009e8. Use the commands above to verify the commit containing this update.
 
-Next: Add a read-only doctor portal, role-restricted API and fictional assigned doctor account.
+Next: Resolve accessibility review findings, run final Compose and browser verification, and finish the submission documentation and screenshots.

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChartNoAxesCombined, LayoutDashboard, ListChecks, LogOut } from 'lucide-react';
+import { ChartNoAxesCombined, LayoutDashboard, ListChecks, LogOut, UsersRound } from 'lucide-react';
 import { Link, NavLink, Outlet, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/auth.js';
 import { datePath } from '../utils/dates.js';
@@ -16,6 +16,9 @@ export function AppShell() {
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState('');
   const user = account.user;
+  const doctor = user.role === 'doctor';
+  const home = doctor ? '/doctor' : '/';
+  const links = doctor ? [{ to: home, name: 'Patients', icon: UsersRound }] : navigation;
   const [parameters] = useSearchParams();
   const date = parameters.get('date');
   const initials = user.name.trim().split(/\s+/).slice(0, 2).map((part) => Array.from(part)[0]).join('').toUpperCase();
@@ -35,11 +38,11 @@ export function AppShell() {
     <a className="fixed top-2 left-2 z-20 -translate-y-[160%] rounded-lg bg-white px-4 py-3 focus:translate-y-0" href="#main-content">Skip to content</a>
     <aside className="flex min-h-svh flex-col border-r border-edge bg-white px-[17px] pt-[23px] pb-[18px] max-[820px]:grid max-[820px]:min-h-0 max-[820px]:grid-cols-[1fr_auto] max-[820px]:items-center max-[820px]:gap-1.5 max-[820px]:border-r-0 max-[820px]:border-b max-[820px]:py-2">
       <div className="px-3.5 pt-1 pb-6 max-[820px]:p-0">
-        <Link to="/" className="inline-flex rounded-lg no-underline" aria-label="Sweety overview"><Brand /></Link>
+        <Link to={home} className="inline-flex rounded-lg no-underline" aria-label="Sweety overview"><Brand /></Link>
         <p className="mt-2 text-xs text-muted max-[820px]:hidden">Blood Glucose Tracker</p>
       </div>
       <nav className="grid gap-1.5 max-[820px]:col-span-full max-[820px]:grid-cols-3 max-[820px]:gap-1" aria-label="Main navigation">
-        {navigation.map(({ to, name, icon: Icon }) => (
+        {links.map(({ to, name, icon: Icon }) => (
           <NavLink className="flex min-h-11 items-center gap-2.5 rounded-[9px] px-3 py-2 text-sm font-bold text-muted no-underline hover:bg-mint hover:text-deep aria-[current=page]:bg-mint aria-[current=page]:text-deep max-[820px]:justify-center max-[820px]:gap-1 max-[820px]:px-1 max-[820px]:text-xs" end={to === '/'} key={to} to={date ? datePath(to, date) : to}>
             <Icon size={18} aria-hidden="true" /> <span>{name}</span>
           </NavLink>

@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { CalendarRange } from 'lucide-react';
-import { Navigate, NavLink, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ContentState, DateField, EmptyState, SlotList, StatsGrid } from '../components/Tracker.jsx';
 import { useResource } from '../hooks/useResource.js';
 import { useSelectedDate } from '../hooks/useSelectedDate.js';
@@ -8,14 +8,14 @@ import { datePath, formatDate } from '../utils/dates.js';
 
 const MonthlyChart = lazy(() => import('../components/MonthlyChart.jsx'));
 
-const reports = [
+export const REPORT_PERIODS = [
   { type: 'daily', label: 'Daily' },
   { type: 'month-to-date', label: 'Month-to-date' },
   { type: 'monthly', label: 'Monthly' },
 ];
 
-function ReportContent({ type, date }) {
-  const report = useResource(datePath(`/reports/${type}`, date));
+export function ReportContent({ type, date, endpoint = '/reports' }) {
+  const report = useResource(datePath(`${endpoint}/${type}`, date));
   return <ContentState resource={report}>{(data) => {
     const { startDate, endDate } = data.range;
     return <div className="mt-4">
@@ -39,19 +39,25 @@ function ReportContent({ type, date }) {
   }}</ContentState>;
 }
 
+export function ReportPeriodNav({ selected, hrefFor }) {
+  return (
+    <nav className="flex w-fit max-w-full flex-wrap gap-1 rounded-xl border border-[#d9e7df] bg-[#e8f1eb] p-1" aria-label="Report periods">
+      {REPORT_PERIODS.map(({ type, label }) => <Link className="grid min-h-11 place-items-center rounded-lg px-3.5 py-2 text-sm font-bold text-muted no-underline hover:text-teal aria-[current=page]:bg-white aria-[current=page]:text-deep aria-[current=page]:shadow-sm max-[380px]:px-2.5" key={type} to={hrefFor(type)} aria-current={selected === type ? 'page' : undefined}>{label}</Link>)}
+    </nav>
+  );
+}
+
 export function Reports() {
   const { date, setDate, today } = useSelectedDate();
   const { type } = useParams();
-  if (!reports.some((report) => report.type === type)) return <Navigate to={datePath('/reports/daily', date)} replace />;
+  if (!REPORT_PERIODS.some((report) => report.type === type)) return <Navigate to={datePath('/reports/daily', date)} replace />;
 
   return <>
     <header className="page-header">
       <div><h1>Glucose reports</h1><p className="mt-1.5 text-[.94rem] text-muted">Review readings by date range.</p></div>
       <div className="flex flex-wrap items-center gap-2.5"><DateField date={date} today={today} onChange={setDate} /></div>
     </header>
-    <nav className="flex w-fit max-w-full flex-wrap gap-1 rounded-xl border border-[#d9e7df] bg-[#e8f1eb] p-1" aria-label="Report periods">
-      {reports.map(({ type, label }) => <NavLink className="grid min-h-11 place-items-center rounded-lg px-3.5 py-2 text-sm font-bold text-muted no-underline hover:text-teal aria-[current=page]:bg-white aria-[current=page]:text-deep aria-[current=page]:shadow-sm max-[380px]:px-2.5" key={type} to={datePath(`/reports/${type}`, date)}>{label}</NavLink>)}
-    </nav>
+    <ReportPeriodNav selected={type} hrefFor={(period) => datePath(`/reports/${period}`, date)} />
     <ReportContent type={type} date={date} />
   </>;
 }

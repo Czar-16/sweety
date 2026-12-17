@@ -47,3 +47,12 @@ export function checkWriteOrigin(allowedOrigin) {
     next();
   };
 }
+
+export function requireRole(pool, role) {
+  return async (req, res, next) => {
+    const { rows: [account] } = await pool.query('SELECT role FROM users WHERE id = $1', [req.session.userId]);
+    if (!account) throw new HttpError(401, 'UNAUTHORIZED', 'Please sign in to continue.');
+    if (account.role !== role) throw new HttpError(403, 'FORBIDDEN', 'Your account cannot access this page.');
+    next();
+  };
+}

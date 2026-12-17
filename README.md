@@ -23,7 +23,12 @@ npm run db:seed
 npm run dev
 ```
 
-Open [Sweety on localhost](http://localhost:5173). Seeding is optional and targets a fictional patient. It adds sample days in the current and preceding months and can be repeated safely. The public demonstration login is `demo@sweety.example` with password `SweetyDemo2026!`.
+Open [Sweety on localhost](http://localhost:5173). Seeding is optional and targets a fictional patient. It adds sample days in the current and preceding months and can be repeated safely. Use these fictional accounts after seeding:
+
+| Demo account | Email | Password |
+| --- | --- | --- |
+| Patient | `demo@sweety.example` | `SweetyDemo2026!` |
+| Assigned doctor | `doctor@sweety.example` | `SweetyDoctor2026!` |
 
 Run only the API with `npm run dev:server` or only Vite with `npm run dev:client`. To serve the production build on port 3000:
 
@@ -82,7 +87,7 @@ React, Vite, React Router, Lucide, Tailwind CSS, and Recharts render the client.
 | `shared` | Calendar date and glucose validation used by browser and server |
 | `server/tests` | Integration tests and isolated database setup |
 
-`users` stores a UUID, name, normalized unique email, bcrypt hash, and timestamps. `readings` stores a UUID, owner UUID, calendar date, slot, glucose value, and timestamps. The foreign key ties each reading to one account. A range check and slot check protect the stored values. A unique constraint on owner, date, and slot also limits a day to four readings under concurrent writes. The history index supports owner-scoped ordering. `sessions` stores expiring server-side sessions. Versioned migrations use a transaction and advisory lock.
+`users` stores a UUID, name, normalized unique email, bcrypt hash, and timestamps. `readings` stores a UUID, owner UUID, calendar date, slot, glucose value, and timestamps. The foreign key ties each reading to one account. A range check and slot check protect the stored values. A unique constraint on owner, date, and slot also limits a day to four readings under concurrent writes. The history index supports owner-scoped ordering. `sessions` stores expiring server-side sessions. Versioned migrations use a transaction and advisory lock. `doctor_patients` holds doctor-to-patient assignments with foreign keys to users. `reminder_logs` uses a unique key for each patient and calendar date.
 
 ## API
 
@@ -102,6 +107,8 @@ Successful JSON responses use `{ "data": ... }`. Errors use `{ "error": { "code"
 | `GET /api/reports/daily?date=YYYY-MM-DD` | Selected date, statistics, and ordered reading breakdown. |
 | `GET /api/reports/month-to-date?date=YYYY-MM-DD` | First day of the selected month through the selected date. |
 | `GET /api/reports/monthly?date=YYYY-MM-DD` | Entire calendar month preceding the selected month. |
+| `GET /api/doctor/patients` | Read-only directory of the signed-in doctor’s assigned patients. |
+| `GET /api/doctor/patients/:patientId/reports/:type?date=YYYY-MM-DD` | Report for an assigned patient, using one of the three periods above. |
 | `GET /api/health` | 200 if PostgreSQL responds, otherwise 503. |
 
 History is ordered by date descending, then by reading ID descending. Page size defaults to 20 and accepts 1–100. Pagination metadata contains `page`, `limit`, `total`, and `totalPages`.
@@ -132,6 +139,10 @@ REDIS_URL=redis://127.0.0.1:56379 npm run worker:reminders
 ```
 
 One BullMQ scheduler runs at 00:05 in `APP_TIMEZONE` and checks the preceding calendar day. A worker job records incomplete days in PostgreSQL, including zero-reading days for accounts that already existed. The account/date primary key makes retries safe. The worker writes a log only. A stopped worker can delay its queued job, and the scheduler does not backfill every day missed during downtime.
+
+### Doctor access
+
+Public registration creates patient accounts. The demo seed provisions a fictional doctor assigned to Jamie. Doctor endpoints verify the account role and check the assignment on each request before loading the report or cache. Doctors can use all three report periods in their portal. Assignment management belongs to an administrator with database access, outside the public API.
 
 ### Notes and assumptions
 

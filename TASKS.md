@@ -18,9 +18,9 @@
 - [x] Add and verify reading form tests.
 - [x] Add and verify optional Redis report caching.
 - [x] Add and verify optional BullMQ reminder logging.
-- [ ] Add and verify assigned-patient doctor access.
+- [x] Add and verify assigned-patient doctor access.
 - [ ] Complete QA, screenshots, learning documentation, and demo script.
 - [ ] Verify the remote and prepare the submission report.
 
 <!-- latest milestone -->
-Latest completed milestone: feat: log incomplete days in a BullMQ reminder worker
+Latest completed milestone: feat: restrict doctor reports to assigned patients

@@ -26,7 +26,7 @@ export function reportRoutes(pool, config, redis) {
     const error = dateError(date, todayIn(config.timeZone));
     if (error) throw invalid({ date: error });
     const range = reportRange(type, date);
-    const userId = req.session.userId;
+    const userId = req.reportUserId ?? req.session.userId;
     const data = await cachedReport({
       pool, redis, namespace: config.redisPrefix || 'sweety', userId, type, date,
       load: () => loadReport(pool, userId, type, date, range),

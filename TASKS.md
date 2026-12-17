@@ -21,4 +21,4 @@
 - [ ] Verify the remote and prepare the submission report.
 
 <!-- latest milestone -->
-Latest completed milestone: test: cover reading form validation and submission
+Latest completed milestone: feat: cache reports with Redis and transactional invalidation

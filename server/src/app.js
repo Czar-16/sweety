@@ -9,7 +9,7 @@ import { reportRoutes } from './routes/reports.js';
 
 const webDirectory = fileURLToPath(new URL('../../client/dist/', import.meta.url));
 
-export function createApp({ pool, config }) {
+export function createApp({ pool, config, redis }) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', config.trustProxy || false);
@@ -34,7 +34,7 @@ export function createApp({ pool, config }) {
   app.use('/api', checkWriteOrigin(config.clientOrigin), express.json({ limit: '16kb' }), sessionMiddleware(pool, config));
   app.use('/api/auth', authRoutes(pool, config));
   app.use('/api/readings', requireAuth, readingRoutes(pool, config));
-  app.use('/api/reports', requireAuth, reportRoutes(pool, config));
+  app.use('/api/reports', requireAuth, reportRoutes(pool, config, redis));
   app.use('/api', (req, res, next) => next(new HttpError(404, 'NOT_FOUND', 'API endpoint not found.')));
   app.use(express.static(webDirectory));
   app.get('/{*path}', (req, res, next) => {

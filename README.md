@@ -56,6 +56,8 @@ Open [Sweety on port 8080](http://localhost:8080). The app waits for PostgreSQL,
 | `COOKIE_SECURE` | Enable for HTTPS. Local loopback HTTP uses `false`. |
 | `POSTGRES_PASSWORD` | Random hexadecimal database password required for Docker Compose. |
 | `SWEETY_HTTP_PORT` | Loopback port for Docker Compose. Defaults to 8080. |
+| `REDIS_URL` | Optional private Redis URL for report caching. |
+| `REDIS_KEY_PREFIX` | Redis namespace, unique per deployment that shares a Redis server. Defaults to `sweety`. |
 | `TRUST_PROXY` | Number of trusted reverse proxies. The default is zero. |
 
 ### Tests and checks
@@ -110,6 +112,16 @@ The Monthly report includes a trend with the average and count for each recorded
 Send a real calendar date in `YYYY-MM-DD`. Dates after today in the configured timezone are rejected. Use one of `morning_fasting`, `after_breakfast`, `after_lunch`, and `after_dinner`. A glucose value is required and must be a whole number from 40 through 600 mg/dL. Duplicate slots and full days return distinct messages. An edit can keep its existing date and slot.
 
 All report ranges include both endpoints. With 15 October 2026 selected, Daily covers 15 October, Month-to-date covers 1–15 October, and Monthly covers 1–30 September. Highest and lowest show individual values. Average uses all readings in the range and is rounded to one decimal place. Empty reports have a count of zero and missing glucose statistics.
+
+### Optional Redis caching
+
+Leave `REDIS_URL` empty for a database-only setup. For local development:
+
+```sh
+docker run -d --name sweety-dev-redis -p 127.0.0.1:56379:6379 redis:7-alpine
+```
+
+Set `REDIS_URL=redis://127.0.0.1:56379` for the API process. Keys include the user, report type, date, and reading revision, and expire after five minutes. A PostgreSQL trigger advances the revision in the same transaction as each reading mutation. The API falls back to PostgreSQL if Redis is unavailable.
 
 ### Notes and assumptions
 

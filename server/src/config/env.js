@@ -18,7 +18,20 @@ export function readConfig(env = process.env) {
     throw new Error('APP_TIMEZONE must be a valid IANA timezone, such as Asia/Kolkata.');
   }
 
-  return { port, timeZone, databaseUrl: databaseUrl(env), ...sessionConfig(env) };
+  const redisUrl = env.REDIS_URL || undefined;
+  if (redisUrl) {
+    let protocol;
+    try {
+      protocol = new URL(redisUrl).protocol;
+    } catch {
+      throw new Error('REDIS_URL must be a valid Redis connection URL.');
+    }
+    if (!['redis:', 'rediss:'].includes(protocol)) throw new Error('REDIS_URL must use redis:// or rediss://.');
+  }
+  return {
+    port, timeZone, databaseUrl: databaseUrl(env), redisUrl, redisPrefix: env.REDIS_KEY_PREFIX || 'sweety',
+    ...sessionConfig(env),
+  };
 }
 
 export function sessionConfig(env) {

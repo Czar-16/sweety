@@ -33,10 +33,10 @@ On this workspace the ignored `.env` already points to two separate Docker datab
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: test: cover reading form validation and submission
+Checkpoint commit: feat: cache reports with Redis and transactional invalidation
 
-Vitest and React Testing Library now exercise valid payloads, missing/decimal/range/future validation, duplicate errors, focus, and save locking. npm test: 40 backend and 9 frontend tests passed. Lint and production build passed. Core and the first four bonuses are verified.
+Optional Redis caching is complete. Migration 002 adds a per-user reading revision and database trigger. Cache keys contain the account, report range anchor, report type, and DB revision. Tests cover hits, all reading mutations, scope isolation and exceptions. A real Redis container contained the expected cache entry, and live reports succeeded during its shutdown. npm test: 42 backend and 9 frontend passed. Lint and build passed.
 
-Last verified remote commit before this milestone: 90c290388db672234d67f769715e890f5199244a. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: cb158f92bfd5aa690982c86a350a32017d4855ed. Use the commands above to verify the commit containing this update.
 
-Next: Add optional Redis report caching with transactional invalidation and verify cache fallback.
+Next: Implement a separate BullMQ reminder worker with a once-per-patient/date database log.

@@ -25,10 +25,10 @@ git ls-remote origin refs/heads/main
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: integrate report views and calendar date navigation
+Checkpoint commit: feat: seed a repeatable fictional patient and readings
 
-All required browser features are wired. The report tabs show exact ranges, real statistics, a daily schedule, and an empty state. Playwright confirmed daily 15 October, month-to-date 1–15 October, and previous month 1–30 September. Backend: 33 passed. Lint and build passed. Demo seed and documentation are still pending.
+All required app features run in the browser. Demo seeding inserted 109 current/previous-month readings on 18 December 2026 and zero on rerun. Chrome verified demo sign-in, two readings on the current day, the daily breakdown and both month reports. Backend: 33 passed. Lint and build passed.
 
-Last verified remote commit before this milestone: 3bdbac7a51e1c25b3b0c0fbb6b020947e04ce169. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 533d81d1f0918f5e11e83f496f909f60b83f383d. Use the commands above to verify the commit containing this update.
 
-Next: Seed a repeatable fictional patient and verify the complete core with sample readings.
+Next: Write and verify core setup and API documentation, then begin pagination.

@@ -21,4 +21,4 @@
 - [ ] Verify the remote and prepare the submission report.
 
 <!-- latest milestone -->
-Latest completed milestone: feat: integrate report views and calendar date navigation
+Latest completed milestone: feat: seed a repeatable fictional patient and readings

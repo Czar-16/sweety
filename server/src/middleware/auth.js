@@ -38,10 +38,18 @@ export function sessionAction(session, method) {
   });
 }
 
-export function checkWriteOrigin(allowedOrigin) {
+export function checkWriteOrigin({ clientOrigin, port }) {
+  const localApp = new URL(clientOrigin);
+  const servesLocalApp = port && localApp.protocol === 'http:' &&
+    ['localhost', '127.0.0.1', '[::1]'].includes(localApp.hostname);
+  if (servesLocalApp) localApp.port = String(port);
+
   return (req, res, next) => {
     if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
-    if ((req.get('origin') && req.get('origin') !== allowedOrigin) || req.get('sec-fetch-site') === 'cross-site') {
+    const origin = req.get('origin');
+    const fromLocalApp = servesLocalApp && origin === localApp.origin &&
+      req.protocol === localApp.protocol.slice(0, -1) && req.get('host')?.toLowerCase() === localApp.host;
+    if ((origin && origin !== clientOrigin && !fromLocalApp) || req.get('sec-fetch-site') === 'cross-site') {
       return next(new HttpError(403, 'ORIGIN_NOT_ALLOWED', 'This request must come from Sweety.'));
     }
     next();

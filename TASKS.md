@@ -22,5 +22,7 @@
 - [x] Complete QA, screenshots, learning documentation, and demo script.
 - [x] Verify the remote and prepare the submission report.
 
+- [x] Fix and verify sign-up when opening the built app on the local Express port.
+
 <!-- latest milestone -->
-Latest completed milestone: docs: finalize Sweety submission and interview materials
+Latest completed milestone: fix: accept writes from the locally served frontend

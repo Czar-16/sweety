@@ -32,7 +32,7 @@ export function createApp({ pool, config, redis }) {
     }
   });
 
-  app.use('/api', checkWriteOrigin(config.clientOrigin), express.json({ limit: '16kb' }), sessionMiddleware(pool, config));
+  app.use('/api', checkWriteOrigin(config), express.json({ limit: '16kb' }), sessionMiddleware(pool, config));
   app.use('/api/auth', authRoutes(pool, config));
   const patientOnly = [requireAuth, requireRole(pool, 'patient')];
   app.use('/api/readings', patientOnly, readingRoutes(pool, config));

@@ -47,7 +47,7 @@ Run only the API with `npm run dev:server` or only Vite with `npm run dev:client
 
 ```sh
 npm run build
-CLIENT_ORIGIN=http://localhost:3000 npm start
+npm start
 ```
 
 ## Run with Docker Compose
@@ -69,7 +69,7 @@ Open [Sweety on port 8080](http://localhost:8080). The app waits for PostgreSQL,
 | `DATABASE_URL` | Development or deployment PostgreSQL connection. |
 | `TEST_DATABASE_URL` | Separate test database URL. The database name must end in `_test`. |
 | `SESSION_SECRET` | Random session signing secret with at least 32 characters. |
-| `CLIENT_ORIGIN` | Browser origin allowed for writes. Use the URL you open in a browser. |
+| `CLIENT_ORIGIN` | Browser origin allowed for writes. The default `http://localhost:5173` supports the Vite proxy. When configured for HTTP loopback, Sweety also accepts same-origin writes to the built app on the configured server port. For deployments, set it to the public HTTPS origin. |
 | `APP_TIMEZONE` | IANA timezone for checking “today” and calculating seed dates. Defaults to `Asia/Kolkata`. |
 | `COOKIE_SECURE` | Enable for HTTPS. Local loopback HTTP uses `false`. |
 | `POSTGRES_PASSWORD` | Random hexadecimal database password required for Docker Compose. |

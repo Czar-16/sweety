@@ -13,7 +13,7 @@ beforeAll(async () => {
   app = createApp({ pool: db.pool, config: {
     schemaName: db.schemaName, timeZone: 'Asia/Kolkata', bcryptRounds: 4,
     sessionSecret: 'test-session-secret-with-at-least-32-characters',
-    clientOrigin: 'http://localhost:5173', cookieSecure: false,
+    clientOrigin: 'http://localhost:5173', port: 3000, cookieSecure: false,
   } });
 });
 afterAll(() => db?.close());
@@ -70,5 +70,32 @@ describe('authentication', () => {
 
   it('rejects cross-origin browser writes', async () => {
     await request(app).post('/api/auth/register').set('Origin', 'https://irrelevant.example').send(account).expect(403);
+  });
+
+  it('accepts registration and subsequent writes from the Express-served localhost frontend', async () => {
+    const agent = request.agent(app);
+    const register = await agent.post('/api/auth/register')
+      .set('Host', 'localhost:3000').set('Origin', 'http://localhost:3000')
+      .send({ ...account, email: 'express-frontend@example.test' }).expect(201);
+    expect(register.body.data.user.email).toBe('express-frontend@example.test');
+    await agent.post('/api/auth/logout')
+      .set('Host', 'localhost:3000').set('Origin', 'http://localhost:3000').expect(204);
+    await agent.get('/api/auth/me').expect(401);
+  });
+
+  it('accepts the configured Vite origin through the local API proxy', async () => {
+    await request(app).post('/api/auth/register')
+      .set('Host', 'localhost:3000').set('Origin', 'http://localhost:5173')
+      .send({ ...account, email: 'vite-frontend@example.test' }).expect(201);
+  });
+
+  it.each([
+    ['localhost:8080', 'http://localhost:3000', 'same-site'],
+    ['localhost:3000', 'http://localhost:9999', 'same-site'],
+    ['localhost:3000', 'http://localhost:3000', 'cross-site'],
+  ])('rejects writes from untrusted local port and request metadata combinations', async (host, origin, site) => {
+    await request(app).post('/api/auth/register')
+      .set('Host', host).set('Origin', origin).set('Sec-Fetch-Site', site)
+      .send({ ...account, email: 'blocked@example.test' }).expect(403);
   });
 });

@@ -35,10 +35,10 @@ On this workspace the ignored `.env` already points to two separate Docker datab
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: docs: finalize Sweety submission and interview materials
+Checkpoint commit: fix: accept writes from the locally served frontend
 
-Submission-ready. All required patient features and all seven bonuses are complete. Remaining implementation work: none. Known blockers: none. npm test passed with 48 backend and 10 frontend tests, zero failures. Lint, production build, dependency audit, and committed-secret checks passed. Final Compose image started on a fresh volume, applied all four migrations, and seeded 109 fictional readings with zero duplicates on rerun. Playwright verified patient and doctor sign-in on the built app, chart and reports, and mobile CRUD on the dev app. Seven real screenshots and the 2:45 demo script are included. README contains demo credentials and exact run commands. The Compose app on localhost:8080 is available for local review.
+Fixed the reported localhost:3000 registration failure. A configured HTTP loopback origin now also permits the same loopback host on the Express port when the request targets that origin. Chrome verified registration, saving a reading, login, and logout on localhost:3000. Verified registration validation on ports 3000, 5173, and 8080. All original required features and bonuses remain complete. Tests: 53 backend and 10 frontend passed. Lint, build, and Docker Compose health passed. No remaining blockers.
 
-Last verified remote commit before this milestone: 970f192eaee1629174092e2d59241706caf8451f. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: c48465b82f7da1e6f83fe8b36bc8c79232921f5e. Use the commands above to verify the commit containing this update.
 
-Next: Review the running application and submission materials. Record the walkthrough if desired, then submit the GitHub repository to Kenpath.
+Next: Review the running application and submit the GitHub repository to Kenpath. Local review is available on localhost:3000 and localhost:8080.

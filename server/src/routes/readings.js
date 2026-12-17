@@ -30,6 +30,15 @@ function isSlotConflict(error) {
   return error.code === '23505' && error.constraint === 'readings_user_date_slot_unique';
 }
 
+function pageNumber(value, fallback, field, maximum) {
+  if (value === undefined) return fallback;
+  const number = Number(value);
+  if (typeof value !== 'string' || !/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(number) || number > maximum) {
+    throw invalid({ [field]: field === 'limit' ? 'Page size must be between 1 and 100.' : 'Enter a valid page number.' });
+  }
+  return number;
+}
+
 export function readingRoutes(pool, config) {
   const router = Router();
 
@@ -39,10 +48,22 @@ export function readingRoutes(pool, config) {
   });
 
   router.get('/', async (req, res) => {
+    const limit = pageNumber(req.query.limit, 20, 'limit', 100);
+    const page = pageNumber(req.query.page, 1, 'page', Math.floor(Number.MAX_SAFE_INTEGER / limit));
     const { rows } = await pool.query(`
-      SELECT ${columns} FROM readings WHERE user_id = $1 ORDER BY reading_date DESC, id DESC
-    `, [req.session.userId]);
-    res.json({ data: rows });
+      SELECT entries.*, totals.total FROM (
+        SELECT count(*)::int AS total FROM readings WHERE user_id = $1
+      ) totals LEFT JOIN LATERAL (
+        SELECT ${columns} FROM readings WHERE user_id = $1
+        ORDER BY reading_date DESC, id DESC LIMIT $2 OFFSET $3
+      ) entries ON true ORDER BY entries.date DESC, entries.id DESC
+    `, [req.session.userId, limit, (page - 1) * limit]);
+    const total = rows[0].total;
+    const data = rows.filter(({ id }) => id).map((entry) => {
+      delete entry.total;
+      return entry;
+    });
+    res.json({ data, pagination: { page, limit, total, totalPages: Math.ceil(total / limit) } });
   });
 
   router.get('/:id', async (req, res) => {

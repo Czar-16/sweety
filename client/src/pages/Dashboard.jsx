@@ -13,7 +13,7 @@ export function Dashboard() {
   const { account } = useAuth();
   const { date, setDate, today } = useSelectedDate();
   const daily = useResource(datePath('/reports/daily', date));
-  const history = useResource('/readings');
+  const history = useResource('/readings?limit=4');
   const [operation, setOperation] = useState(null);
   const [notice, setNotice] = useState('');
   function open(operation) {

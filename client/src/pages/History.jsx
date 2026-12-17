@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, Pencil, Plus, Trash2 } from 'lucide-react';
 import { SLOTS } from '@sweety/shared';
 import { ReadingDialog } from '../components/ReadingDialog.jsx';
 import { ContentState, EmptyState } from '../components/Tracker.jsx';
@@ -9,7 +10,17 @@ import { formatDate } from '../utils/dates.js';
 
 export function History() {
   const { date, today } = useSelectedDate();
-  const history = useResource('/readings');
+  const [params, setParams] = useSearchParams();
+  const requestedPage = Number(params.get('page'));
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 && requestedPage <= Math.floor(Number.MAX_SAFE_INTEGER / 20)
+    ? requestedPage : 1;
+  const history = useResource(`/readings?page=${page}&limit=20`, { envelope: true });
+
+  function goToPage(nextPage) {
+    const next = new URLSearchParams(params);
+    next.set('page', String(nextPage));
+    setParams(next);
+  }
   const [operation, setOperation] = useState(null);
   const [notice, setNotice] = useState('');
   const open = (operation) => {
@@ -20,7 +31,8 @@ export function History() {
   function complete(message) {
     setOperation(null);
     setNotice(message);
-    history.refresh();
+    if (operation?.type === 'delete' && page > 1 && history.data?.data.length === 1) goToPage(page - 1);
+    else history.refresh();
   }
 
   return <>
@@ -30,8 +42,8 @@ export function History() {
     </header>
     {notice && <p className="notice success-notice" role="status">{notice}</p>}
     <section className="panel" aria-label="Recorded readings">
-      <ContentState resource={history}>{(readings) => readings.length ? (
-        <table className="history-table">
+      <ContentState resource={history}>{({ data: readings, pagination }) => <>
+        {readings.length ? <table className="history-table">
           <thead><tr><th scope="col">Date</th><th scope="col">Time slot</th><th scope="col">Glucose</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{readings.map((reading) => {
             const label = `${SLOTS[reading.timeSlot]} reading on ${formatDate(reading.date)}`;
@@ -45,8 +57,17 @@ export function History() {
               </div></td>
             </tr>;
           })}</tbody>
-        </table>
-      ) : <EmptyState title="No readings yet">Add a reading to start building your history.</EmptyState>}</ContentState>
+        </table> : <EmptyState title={pagination.total ? 'No readings on this page' : 'No readings yet'}>
+          {pagination.total ? 'Go to an earlier page to see your readings.' : 'Add a reading to start building your history.'}
+        </EmptyState>}
+        {(pagination.total > 0 || page > 1) && <nav className="flex flex-wrap items-center justify-between gap-3 border-t border-edge p-3 sm:px-4" aria-label="Reading history pages">
+          <p className="text-sm text-muted" role="status">{pagination.total} readings · Page {page}{pagination.totalPages > 0 && ` of ${pagination.totalPages}`}</p>
+          <div className="flex gap-2">
+            <button className="button secondary disabled:cursor-default" onClick={() => goToPage(Math.min(page - 1, pagination.totalPages || 1))} disabled={page <= 1}><ChevronLeft size={16} aria-hidden="true" /> Previous</button>
+            <button className="button secondary disabled:cursor-default" onClick={() => goToPage(page + 1)} disabled={page >= pagination.totalPages}>Next <ChevronRight size={16} aria-hidden="true" /></button>
+          </div>
+        </nav>}
+      </>}</ContentState>
     </section>
     {operation && <ReadingDialog operation={operation} date={date} today={today} onCancel={() => setOperation(null)} onComplete={complete} />}
   </>;

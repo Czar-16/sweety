@@ -109,3 +109,18 @@ describe('glucose readings', () => {
     await other.get(`/api/readings/${id}`).expect(200);
   });
 });
+
+it('paginates owned readings with a consistent order and total, even past the last page', async () => {
+  const full = await patient.get('/api/readings?limit=100').expect(200);
+  expect(full.body.pagination.total).toBe(full.body.data.length);
+  const first = await patient.get('/api/readings?page=1&limit=2').expect(200);
+  const second = await patient.get('/api/readings?page=2&limit=2').expect(200);
+  expect([...first.body.data, ...second.body.data]).toEqual(full.body.data.slice(0, 4));
+  const past = await patient.get('/api/readings?page=999&limit=2').expect(200);
+  expect(past.body.data).toEqual([]);
+  expect(past.body.pagination).toEqual({ page: 999, limit: 2, total: full.body.data.length, totalPages: Math.ceil(full.body.data.length / 2) });
+});
+
+it.each(['page=0', 'page=1.5', 'page=1&page=2', 'limit=101', 'limit=bad'])('rejects invalid pagination %s', async (query) => {
+  await patient.get(`/api/readings?${query}`).expect(400);
+});

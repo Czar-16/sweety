@@ -6,7 +6,7 @@ export class ApiError extends Error {
   }
 }
 
-export async function api(path, { method = 'GET', body, signal } = {}) {
+export async function api(path, { method = 'GET', body, signal, envelope = false } = {}) {
   const response = await fetch(`/api${path}`, {
     method, signal, credentials: 'same-origin',
     ...(body !== undefined && {
@@ -17,9 +17,5 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
   if (response.status === 204) return null;
   const payload = await response.json().catch(() => null);
   if (!response.ok || !payload) throw new ApiError(response.status, payload?.error);
-  return payload.data;
-}
-
-export function reportRequest(type, date, signal) {
-  return api(`/reports/${type}?${new URLSearchParams({ date })}`, { signal });
+  return envelope ? payload : payload.data;
 }

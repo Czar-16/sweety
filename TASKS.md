@@ -12,7 +12,7 @@
 - [x] Integrate reading history and management forms.
 - [x] Integrate daily, month-to-date, and previous-month report views.
 - [x] Seed demo data, document setup, and verify the core patient journey.
-- [ ] Add and verify pagination.
+- [x] Add and verify pagination.
 - [ ] Add and verify the monthly chart.
 - [ ] Build and verify Docker Compose packaging.
 - [ ] Add and verify reading form tests.
@@ -21,4 +21,4 @@
 - [ ] Verify the remote and prepare the submission report.
 
 <!-- latest milestone -->
-Latest completed milestone: refactor: convert frontend styling to Tailwind CSS
+Latest completed milestone: feat: paginate reading history with stable ordering

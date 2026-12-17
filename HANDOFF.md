@@ -33,10 +33,10 @@ On this workspace the ignored `.env` already points to two separate Docker datab
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: refactor: convert frontend styling to Tailwind CSS
+Checkpoint commit: feat: paginate reading history with stable ordering
 
-Tailwind CSS 4.3.5 and the official Vite plugin now power the frontend. Converted layout, responsive state rules, and component primitives to Tailwind with shared theme tokens. Playwright verified the dashboard and keyboard-dismissable reading dialog at 1440, 390, and 320 pixels without horizontal overflow. Backend: 33 passed. Lint and build passed.
+The reading list returns limit, page, total and totalPages metadata from one SQL snapshot. History has URL-backed Previous and Next controls, and the dashboard requests four rows. Chrome verified paging forward and back against the populated demo. Backend: 39 passed. Lint and build passed.
 
-Last verified remote commit before this milestone: da9867a14a0d0c830f7b86f39cd635cfb1131e94. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: e9d2cb05bbc2f2929ae5b843f7088b4d1e932182. Use the commands above to verify the commit containing this update.
 
-Next: Implement reading history pagination and then the monthly chart.
+Next: Add the previous-month daily-average Recharts visualization and accessible data view.

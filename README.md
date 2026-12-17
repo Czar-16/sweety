@@ -79,7 +79,7 @@ Successful JSON responses use `{ "data": ... }`. Errors use `{ "error": { "code"
 | `POST /api/auth/login` | `email`, `password`. Starts a new session. |
 | `GET /api/auth/me` | Current account and app timezone. |
 | `POST /api/auth/logout` | Revokes the browser session. |
-| `GET /api/readings` | Owned reading history. |
+| `GET /api/readings?page=1&limit=20` | Owned history and `pagination` metadata alongside `data`. |
 | `POST /api/readings` | `date`, `timeSlot`, `glucoseValue`. |
 | `GET /api/readings/:id` | A single owned reading. |
 | `PATCH /api/readings/:id` | Changes one or more reading fields. |
@@ -88,6 +88,8 @@ Successful JSON responses use `{ "data": ... }`. Errors use `{ "error": { "code"
 | `GET /api/reports/month-to-date?date=YYYY-MM-DD` | First day of the selected month through the selected date. |
 | `GET /api/reports/monthly?date=YYYY-MM-DD` | Entire calendar month preceding the selected month. |
 | `GET /api/health` | 200 if PostgreSQL responds, otherwise 503. |
+
+History is ordered by date descending, then by reading ID descending. Page size defaults to 20 and accepts 1–100. Pagination metadata contains `page`, `limit`, `total`, and `totalPages`.
 
 ### Validation and reports
 

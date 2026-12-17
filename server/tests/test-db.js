@@ -27,3 +27,11 @@ export async function testDatabase() {
     throw error;
   }
 }
+
+export function testConfig(schemaName, options = {}) {
+  return {
+    schemaName, timeZone: 'Asia/Kolkata', bcryptRounds: 4,
+    sessionSecret: 'test-session-secret-with-at-least-32-characters',
+    clientOrigin: 'http://localhost:5173', cookieSecure: false, ...options,
+  };
+}

@@ -25,10 +25,10 @@ git ls-remote origin refs/heads/main
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: implement account authentication and persistent sessions
+Checkpoint commit: feat: implement validated and user-scoped reading CRUD
 
-Account registration, login, logout, profile, cookie sessions, password hashing, origin checks and throttling are implemented. Six Supertest cases passed against the migrated isolated test database on 55433. Lint and build passed. Reading authorization and reports will use the account session in subsequent milestones.
+Protected reading collection and item routes are complete. Shared validators in shared/index.js enforce glucose, slots, and calendar dates. PostgreSQL handles concurrent uniqueness. Create on a full day returns DAY_FULL. Reading ownership and duplicate edits are tested. Backend: 25 passed. Lint and build passed.
 
-Last verified remote commit before this milestone: 0dae6bf5db73e7ec938fccc92ce4c6eefa10ba70. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 20dc5eddd8cd913b4043073f6c6732122e8db19f. Use the commands above to verify the commit containing this update.
 
-Next: Add date and reading validators, protected CRUD, and concurrent/ownership tests.
+Next: Implement the three report ranges and user-scoped statistics, then cover boundaries and empty reports.

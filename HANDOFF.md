@@ -33,10 +33,10 @@ On this workspace the ignored `.env` already points to two separate Docker datab
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: chart previous-month daily glucose averages
+Checkpoint commit: chore: package Sweety and PostgreSQL with Docker Compose
 
-Monthly reports include one rounded aggregate per recorded day. The responsive Recharts line uses gaps for missing days and has an accessible data table. Playwright verified the chart and data table on the seeded report at desktop and phone widths. Backend: 40 passed. Lint and build passed.
+Compose built the production image, created a fresh PostgreSQL volume, ran migrations, and passed app and database health checks. Seed inserted 109 readings, then zero on rerun and zero after Compose down and up. Demo login and paginated reads returned the same 109 persistent readings after restart. Backend: 40 passed. Lint and build passed.
 
-Last verified remote commit before this milestone: 217300c33ffae98d7537aea0be650bb622690960. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 65e5866c526506de319d42215ff98246f4d25fdb. Use the commands above to verify the commit containing this update.
 
-Next: Package the built frontend and API with a persistent Compose database, startup migrations, and health checks.
+Next: Add React Testing Library coverage for the reading form and run combined tests.

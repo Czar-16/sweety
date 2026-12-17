@@ -14,11 +14,11 @@
 - [x] Seed demo data, document setup, and verify the core patient journey.
 - [x] Add and verify pagination.
 - [x] Add and verify the monthly chart.
-- [ ] Build and verify Docker Compose packaging.
+- [x] Build and verify Docker Compose packaging.
 - [ ] Add and verify reading form tests.
 - [ ] Evaluate Redis caching, BullMQ reminders, and assigned-patient doctor access.
 - [ ] Complete QA, screenshots, learning documentation, and demo script.
 - [ ] Verify the remote and prepare the submission report.
 
 <!-- latest milestone -->
-Latest completed milestone: feat: chart previous-month daily glucose averages
+Latest completed milestone: chore: package Sweety and PostgreSQL with Docker Compose

@@ -32,6 +32,17 @@ npm run build
 CLIENT_ORIGIN=http://localhost:3000 npm start
 ```
 
+## Run with Docker Compose
+
+Copy `.env.example` to `.env` if you have not done so. Set `POSTGRES_PASSWORD` to a random hexadecimal string and `SESSION_SECRET` to a random value of at least 32 characters. Compose uses its own internal database URL.
+
+```sh
+docker compose up --build --wait
+docker compose exec -T app npm run db:seed
+```
+
+Open [Sweety on port 8080](http://localhost:8080). The app waits for PostgreSQL, applies migrations at startup, and serves the built frontend and API from one port. PostgreSQL stores data in the named volume and is reachable only on the Compose network. `docker compose down` stops the stack and preserves the data. Use `http://localhost` on the configured port for the local browser origin.
+
 ### Environment
 
 | Variable | Purpose |
@@ -43,6 +54,8 @@ CLIENT_ORIGIN=http://localhost:3000 npm start
 | `CLIENT_ORIGIN` | Browser origin allowed for writes. Use the URL you open in a browser. |
 | `APP_TIMEZONE` | IANA timezone for checking “today” and calculating seed dates. Defaults to `Asia/Kolkata`. |
 | `COOKIE_SECURE` | Enable for HTTPS. Local loopback HTTP uses `false`. |
+| `POSTGRES_PASSWORD` | Random hexadecimal database password required for Docker Compose. |
+| `SWEETY_HTTP_PORT` | Loopback port for Docker Compose. Defaults to 8080. |
 | `TRUST_PROXY` | Number of trusted reverse proxies. The default is zero. |
 
 ### Tests and checks

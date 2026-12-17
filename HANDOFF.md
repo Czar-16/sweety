@@ -25,10 +25,10 @@ git ls-remote origin refs/heads/main
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: build authentication screens and protected frontend routes
+Checkpoint commit: docs: record the verified dashboard checkpoint
 
-Frontend sign-in and registration now use the live API and persistent session. Playwright verified account creation, password visibility, reload persistence, and sign-out. Backend: 33 passed. Frontend lint and build passed. Dashboard currently shows the signed-in greeting only.
+Overview is complete with stats, daily progress, four slots, date selection and recent history. The prior dashboard commit pushed successfully. Playwright verified sign-in, empty data, and URL-backed date navigation. Backend: 33 passed. Lint and production build passed.
 
-Last verified remote commit before this milestone: ca6038d618cb5e123f848b1fa603975ad97ca6e7. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 2d2ccb5babcd2b66dd897a72dee96a0b902604ec. Use the commands above to verify the commit containing this update.
 
-Next: Build the dashboard shell, date navigation, statistics, slot progress, and recent activity.
+Next: Add reading create, edit, delete, and history UI.

@@ -8,7 +8,7 @@
 - [x] Implement and test reading CRUD, validation, ownership, and concurrency.
 - [x] Implement and test daily, month-to-date, and previous-month reports.
 - [x] Build authentication pages and protected navigation.
-- [ ] Build the dashboard overview and date selector.
+- [x] Build the dashboard overview and date selector.
 - [ ] Integrate reading history and management forms.
 - [ ] Integrate daily, month-to-date, and previous-month report views.
 - [ ] Seed demo data, document setup, and verify the core patient journey.
@@ -19,3 +19,6 @@
 - [ ] Evaluate Redis caching, BullMQ reminders, and assigned-patient doctor access.
 - [ ] Complete QA, screenshots, learning documentation, and demo script.
 - [ ] Verify the remote and prepare the submission report.
+
+<!-- latest milestone -->
+Latest completed milestone: docs: record the verified dashboard checkpoint

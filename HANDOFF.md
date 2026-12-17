@@ -25,10 +25,10 @@ git ls-remote origin refs/heads/main
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: add PostgreSQL schema and migration runner
+Checkpoint commit: feat: implement account authentication and persistent sessions
 
-The development database on 55432 has users, readings, sessions, and migration tracking. Migration applied once and reported up to date on rerun. Lint and build passed. Express now has a database health endpoint. A separate test database is available on 55433. Account, reading, and report routes remain pending.
+Account registration, login, logout, profile, cookie sessions, password hashing, origin checks and throttling are implemented. Six Supertest cases passed against the migrated isolated test database on 55433. Lint and build passed. Reading authorization and reports will use the account session in subsequent milestones.
 
-Last verified remote commit before this milestone: 6a1cdcdd52f1ac2467eb3248957d8622e10f1bb3. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 0dae6bf5db73e7ec938fccc92ce4c6eefa10ba70. Use the commands above to verify the commit containing this update.
 
-Next: Implement PostgreSQL-backed sessions, auth endpoints, protected route middleware, and API tests.
+Next: Add date and reading validators, protected CRUD, and concurrent/ownership tests.

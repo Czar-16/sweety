@@ -4,7 +4,7 @@
 - [x] Establish an independent Git repository and configure the supplied remote.
 - [x] Initialize workspaces, environment configuration, and quality checks.
 - [x] Migrate and verify the PostgreSQL schema.
-- [ ] Implement and test account registration, sessions, and authorization.
+- [x] Implement and test account registration, sessions, and authorization.
 - [ ] Implement and test reading CRUD, validation, ownership, and concurrency.
 - [ ] Implement and test daily, month-to-date, and previous-month reports.
 - [ ] Build the responsive authentication, dashboard, reading, and report views.

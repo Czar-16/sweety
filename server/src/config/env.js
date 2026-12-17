@@ -18,5 +18,31 @@ export function readConfig(env = process.env) {
     throw new Error('APP_TIMEZONE must be a valid IANA timezone, such as Asia/Kolkata.');
   }
 
-  return { port, timeZone, databaseUrl: databaseUrl(env) };
+  return { port, timeZone, databaseUrl: databaseUrl(env), ...sessionConfig(env) };
+}
+
+export function sessionConfig(env) {
+  const secret = env.SESSION_SECRET;
+  if (!secret || secret.length < 32 || secret.startsWith('REPLACE_')) {
+    throw new Error('Set SESSION_SECRET to at least 32 random characters.');
+  }
+  const trustProxy = Number(env.TRUST_PROXY || 0);
+  if (!Number.isInteger(trustProxy) || trustProxy < 0) {
+    throw new Error('TRUST_PROXY must be a non-negative integer.');
+  }
+  const cookieSecure = env.COOKIE_SECURE ?? String(env.NODE_ENV === 'production');
+  if (!['true', 'false'].includes(cookieSecure)) {
+    throw new Error('COOKIE_SECURE must be true or false.');
+  }
+  let clientOrigin;
+  try {
+    const url = new URL(env.CLIENT_ORIGIN || 'http://localhost:5173');
+    if (!['http:', 'https:'].includes(url.protocol) || url.href !== url.origin + '/') {
+      throw new Error('Expected an origin');
+    }
+    clientOrigin = url.origin;
+  } catch {
+    throw new Error('CLIENT_ORIGIN must be an HTTP or HTTPS origin without a path.');
+  }
+  return { sessionSecret: secret, trustProxy, cookieSecure: cookieSecure === 'true', clientOrigin };
 }

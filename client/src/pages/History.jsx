@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Pencil, Plus, Trash2 } from 'lucide-react';
 import { SLOTS } from '@sweety/shared';
@@ -11,6 +11,7 @@ import { formatDate } from '../utils/dates.js';
 export function History() {
   const { date, today } = useSelectedDate();
   const [params, setParams] = useSearchParams();
+  const headingRef = useRef(null);
   const requestedPage = Number(params.get('page'));
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 && requestedPage <= Math.floor(Number.MAX_SAFE_INTEGER / 20)
     ? requestedPage : 1;
@@ -20,9 +21,14 @@ export function History() {
     const next = new URLSearchParams(params);
     next.set('page', String(nextPage));
     setParams(next);
+    headingRef.current?.focus();
   }
   const [operation, setOperation] = useState(null);
   const [notice, setNotice] = useState('');
+  const feedbackRef = useRef(null);
+  useEffect(() => {
+    if (notice) feedbackRef.current?.focus();
+  }, [notice]);
   const open = (operation) => {
     setNotice('');
     setOperation(operation);
@@ -37,10 +43,10 @@ export function History() {
 
   return <>
     <header className="page-header">
-      <div><h1>Reading history</h1><p className="mt-1.5 text-[.94rem] text-muted">View and manage your recorded glucose readings.</p></div>
+      <div><h1 ref={headingRef} tabIndex={-1}>Reading history</h1><p className="mt-1.5 text-[.94rem] text-muted">View and manage your recorded glucose readings.</p></div>
       <button className="button primary" onClick={() => open({ type: 'add' })}><Plus size={18} aria-hidden="true" /> Add reading</button>
     </header>
-    {notice && <p className="notice success-notice" role="status">{notice}</p>}
+    {notice && <p className="notice success-notice" role="status" tabIndex={-1} ref={feedbackRef}>{notice}</p>}
     <section className="panel" aria-label="Recorded readings">
       <ContentState resource={history}>{({ data: readings, pagination }) => <>
         {readings.length ? <table className="history-table">

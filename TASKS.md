@@ -23,4 +23,4 @@
 - [ ] Verify the remote and prepare the submission report.
 
 <!-- latest milestone -->
-Latest completed milestone: feat: restrict doctor reports to assigned patients
+Latest completed milestone: fix: improve date errors and keyboard focus in the tracker

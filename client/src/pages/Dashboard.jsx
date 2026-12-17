@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Activity, ArrowRight, Plus } from 'lucide-react';
 import { SLOT_IDS, SLOTS } from '@sweety/shared';
@@ -16,6 +16,10 @@ export function Dashboard() {
   const history = useResource('/readings?limit=4');
   const [operation, setOperation] = useState(null);
   const [notice, setNotice] = useState('');
+  const feedbackRef = useRef(null);
+  useEffect(() => {
+    if (notice) feedbackRef.current?.focus();
+  }, [notice]);
   function open(operation) {
     setNotice('');
     setOperation(operation);
@@ -42,7 +46,7 @@ export function Dashboard() {
       </div>
     </header>
 
-    {notice && <p className="notice success-notice" role="status">{notice}</p>}
+    {notice && <p className="notice success-notice" role="status" tabIndex={-1} ref={feedbackRef}>{notice}</p>}
     <section className="mb-5 grid grid-cols-[1fr_minmax(190px,.62fr)] items-center gap-[22px] rounded-[15px] border border-[#cee3d5] bg-[#e6f2e9] p-[23px] max-[650px]:mb-3.5 max-[650px]:grid-cols-1 max-[650px]:gap-[15px] max-[650px]:p-4" aria-labelledby="daily-progress-title">
       <div className="flex min-w-0 items-center gap-3.5 [&_h2]:text-xl [&_h2]:tracking-[-.035em] [&_p]:mt-1 [&_p]:text-[.84rem] [&_p]:text-muted">
         <span className="grid size-[46px] shrink-0 place-items-center rounded-xl bg-teal text-[#e5f5e9]"><Activity size={24} aria-hidden="true" /></span>

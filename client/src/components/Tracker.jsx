@@ -1,14 +1,41 @@
+import { useId, useState } from 'react';
 import {
   Activity, ArrowDownRight, ArrowUpRight, CalendarDays, Coffee, ListChecks, Moon, Sunrise, Utensils,
 } from 'lucide-react';
-import { SLOT_IDS, SLOTS } from '@sweety/shared';
+import { dateError, SLOT_IDS, SLOTS } from '@sweety/shared';
 
 export function DateField({ date, today, onChange }) {
-  return <label className="date-control">
-    <CalendarDays size={17} aria-hidden="true" />
-    <span className="sr-only">Selected date</span>
-    <input type="date" name="selectedDate" value={date} max={today} onChange={(event) => onChange(event.target.value)} />
-  </label>;
+  const [draft, setDraft] = useState(null);
+  const id = useId();
+  const active = draft?.initialDate === date;
+  const value = active ? draft.value : date;
+  const error = active ? draft.error : '';
+
+  function change(event) {
+    const next = event.target.value;
+    const problem = dateError(next, today);
+    if (!problem) {
+      setDraft(null);
+      onChange(next);
+    } else {
+      setDraft({ initialDate: date, value: next, error: next ? problem : '' });
+    }
+  }
+
+  function blur() {
+    const problem = dateError(value, today);
+    if (problem) setDraft({ initialDate: date, value: date, error: problem });
+  }
+
+  return <div className="grid gap-1">
+    <label className="date-control">
+      <CalendarDays size={17} aria-hidden="true" />
+      <span className="sr-only">Selected date</span>
+      <input type="date" name="selectedDate" value={value} max={today} onChange={change} onBlur={blur}
+        aria-invalid={Boolean(error)} aria-describedby={error ? id : undefined} />
+    </label>
+    {error && <p className="field-error" role="alert" id={id}>{error}</p>}
+  </div>;
 }
 
 const statsCards = [

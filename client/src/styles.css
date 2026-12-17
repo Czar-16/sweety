@@ -4,6 +4,7 @@
   --font-sans: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
   --color-ink: #17352d;
   --color-muted: #516b62;
+  --color-control-edge: #748b80;
   --color-edge: #d9e5df;
   --color-teal: #146653;
   --color-deep: #113e32;
@@ -32,10 +33,10 @@
   .form-stack { @apply grid gap-[18px]; }
   .field { @apply grid min-w-0 gap-1.5; }
   .field label { @apply text-sm font-bold text-ink; }
-  .field input, .field select { @apply min-h-11 w-full min-w-0 rounded-[9px] border border-[#cbd9d2] bg-white px-3 py-2.5 text-ink aria-invalid:border-[#b64e47]; }
+  .field input, .field select { @apply min-h-11 w-full min-w-0 rounded-[9px] border border-control-edge bg-white px-3 py-2.5 text-ink aria-invalid:border-[#b64e47]; }
   .field-error { @apply text-[.82rem] text-negative; }
   .field-hint { @apply text-[.82rem] text-muted; }
-  .date-control { @apply flex items-center gap-2 rounded-[10px] border border-edge bg-white px-2.5 text-teal; }
+  .date-control { @apply flex items-center gap-2 rounded-[10px] border border-control-edge bg-white px-2.5 text-teal has-[[aria-invalid=true]]:border-negative; }
   .date-control input { @apply min-h-[42px] bg-transparent text-sm font-semibold text-ink focus-visible:outline-offset-0; }
   .notice { @apply rounded-[9px] border px-3 py-2.5 text-sm; }
   .error-notice { @apply border-[#f1d6d3] bg-[#fcf0ee] text-negative; }
@@ -57,7 +58,6 @@
   .dialog-header h2 { @apply text-2xl tracking-[-.045em]; }
   .dialog-header p { @apply mt-1.5 text-sm text-muted; }
   .dialog-header .icon-button { @apply -mt-1.5 -mr-1.5; }
-  .dialog > .flex { @apply mt-4; }
   .history-table { @apply w-full border-collapse text-left text-sm; }
   .history-table th { @apply bg-[#f3f8f5] text-[.81rem] text-muted; }
   .history-table td, .history-table th { @apply border-b border-[#e8efeb] px-4 py-2.5 max-[550px]:px-1.5 max-[550px]:text-xs; }

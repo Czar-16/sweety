@@ -36,9 +36,9 @@ export function AppShell() {
 
   return <div className="grid min-h-svh grid-cols-[230px_minmax(0,1fr)] max-[1090px]:grid-cols-[184px_minmax(0,1fr)] max-[820px]:grid-cols-1">
     <a className="fixed top-2 left-2 z-20 -translate-y-[160%] rounded-lg bg-white px-4 py-3 focus:translate-y-0" href="#main-content">Skip to content</a>
-    <aside className="flex min-h-svh flex-col border-r border-edge bg-white px-[17px] pt-[23px] pb-[18px] max-[820px]:grid max-[820px]:min-h-0 max-[820px]:grid-cols-[1fr_auto] max-[820px]:items-center max-[820px]:gap-1.5 max-[820px]:border-r-0 max-[820px]:border-b max-[820px]:py-2">
+    <aside className="sticky top-0 flex h-svh self-start flex-col overflow-y-auto border-r border-edge bg-white px-[17px] pt-[23px] pb-[18px] max-[820px]:static max-[820px]:grid max-[820px]:h-auto max-[820px]:overflow-visible max-[820px]:grid-cols-[1fr_auto] max-[820px]:items-center max-[820px]:gap-1.5 max-[820px]:border-r-0 max-[820px]:border-b max-[820px]:py-2">
       <div className="px-3.5 pt-1 pb-6 max-[820px]:p-0">
-        <Link to={home} className="inline-flex rounded-lg no-underline" aria-label="Sweety overview"><Brand /></Link>
+        <Link to={home} className="inline-flex rounded-lg no-underline" aria-label={doctor ? 'Sweety patients' : 'Sweety overview'}><Brand /></Link>
         <p className="mt-2 text-xs text-muted max-[820px]:hidden">Blood Glucose Tracker</p>
       </div>
       <nav className="grid gap-1.5 max-[820px]:col-span-full max-[820px]:grid-cols-3 max-[820px]:gap-1" aria-label="Main navigation">

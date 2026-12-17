@@ -34,7 +34,7 @@ export function ReadingDialog({ operation, date, today, onCancel, onComplete }) 
   if (deleting) return <Dialog title="Delete reading?" description={`${SLOTS[reading.timeSlot]} · ${formatDate(reading.date)} · ${reading.glucoseValue} mg/dL`}
     onDismiss={onCancel} busy={busy} critical>
     {error && <p role="alert" className="notice error-notice">{error}</p>}
-    <div className="flex flex-wrap justify-end gap-2">
+    <div className="mt-4 flex flex-wrap justify-end gap-2">
       <button className="button secondary" type="button" onClick={onCancel} disabled={busy}>Cancel</button>
       <button className="button danger" type="button" onClick={remove} disabled={busy}>{busy ? 'Deleting…' : 'Delete reading'}</button>
     </div>

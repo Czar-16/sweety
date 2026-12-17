@@ -22,7 +22,8 @@ function payload(body, timeZone, partial = false) {
 }
 
 function duplicate(slot) {
-  const message = `You already have an ${SLOTS[slot]} reading for this date.`;
+  const article = slot === 'morning_fasting' ? 'a' : 'an';
+  const message = `You already have ${article} ${SLOTS[slot]} reading for this date.`;
   return new HttpError(409, 'DUPLICATE_SLOT', message, { timeSlot: message });
 }
 

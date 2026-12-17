@@ -33,10 +33,10 @@ On this workspace the ignored `.env` already points to two separate Docker datab
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: restrict doctor reports to assigned patients
+Checkpoint commit: fix: improve date errors and keyboard focus in the tracker
 
-Migration 004 adds patient/doctor roles and assignment links. The role-scoped API keeps registration patient-only and enforces each assignment before report/cache lookup. The demo seed provisions a fictional doctor. Chrome verified login, assigned patient and chart, and redirect away from patient history. npm test: 48 backend and 9 frontend passed. Lint and build passed.
+The accessibility review found a silent date rejection, lost focus during pagination, and faint input borders. The tracker now explains rejected dates, preserves the published selection, restores focus to stable controls/status, and uses stronger control contrast. The desktop sidebar keeps sign-out available while history scrolls. Real Chrome confirmed future date feedback and focus after keyboard pagination. All seven bonuses are implemented. npm test: 48 backend and 10 frontend passed. Lint, build, and production dependency audit passed.
 
-Last verified remote commit before this milestone: 744d153c12c6433375dfea094adf6633c08009e8. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: 0fb04fbd9e2bdf8bc1c4b926a3ebe3f50bbf8acf. Use the commands above to verify the commit containing this update.
 
-Next: Resolve accessibility review findings, run final Compose and browser verification, and finish the submission documentation and screenshots.
+Next: Finish checking the final Compose image, review the screenshot and documentation deliverables, and push the submission checkpoint.

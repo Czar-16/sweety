@@ -22,13 +22,21 @@ git log -1 --format='%h %s'
 git ls-remote origin refs/heads/main
 ```
 
+## File map and development commands
+
+- `client/src/App.jsx` declares routes. `client/src/pages` contains the views. `client/src/components/ReadingForm.jsx` owns form validation and submission state.
+- `server/src/app.js` registers middleware and routers. `server/src/routes` contains SQL-backed endpoint handlers. `shared/index.js` defines date and validation rules.
+- `server/migrations` defines the PostgreSQL schema. `server/seeds/demo.js` populates fictional history. `server/tests` holds integration tests. README documents bootstrap for a new machine and the public demo login.
+
+On this workspace the ignored `.env` already points to two separate Docker databases. Run `docker start sweety-dev-db sweety-test-db` if stopped. Use `npm ci` after a fresh checkout, then `npm run db:migrate`, `npm run db:seed`, and `npm run dev`. Open localhost:5173. For checks run `npm run test:server`, `npm run lint`, and `npm run build`.
+
 <!-- milestone -->
 ## Current milestone
 
-Checkpoint commit: feat: seed a repeatable fictional patient and readings
+Checkpoint commit: docs: document verified core setup and API contracts
 
-All required app features run in the browser. Demo seeding inserted 109 current/previous-month readings on 18 December 2026 and zero on rerun. Chrome verified demo sign-in, two readings on the current day, the daily breakdown and both month reports. Backend: 33 passed. Lint and build passed.
+Required functionality is working and verified with fictional data. README has local setup, database and test instructions, demo access, API, report rules, and current architecture. Production Express startup, health and a direct report route were smoke-tested. Backend: 33 passed. Lint and build passed.
 
-Last verified remote commit before this milestone: 533d81d1f0918f5e11e83f496f909f60b83f383d. Use the commands above to verify the commit containing this update.
+Last verified remote commit before this milestone: b62c56d58857be8d9a31064807c92f09ee0798ee. Use the commands above to verify the commit containing this update.
 
-Next: Write and verify core setup and API documentation, then begin pagination.
+Next: Add stable, validated SQL history pagination and browser controls.

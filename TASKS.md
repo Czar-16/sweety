@@ -11,7 +11,7 @@
 - [x] Build the dashboard overview and date selector.
 - [x] Integrate reading history and management forms.
 - [x] Integrate daily, month-to-date, and previous-month report views.
-- [ ] Seed demo data, document setup, and verify the core patient journey.
+- [x] Seed demo data, document setup, and verify the core patient journey.
 - [ ] Add and verify pagination.
 - [ ] Add and verify the monthly chart.
 - [ ] Build and verify Docker Compose packaging.
@@ -21,4 +21,4 @@
 - [ ] Verify the remote and prepare the submission report.
 
 <!-- latest milestone -->
-Latest completed milestone: feat: seed a repeatable fictional patient and readings
+Latest completed milestone: docs: document verified core setup and API contracts

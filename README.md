@@ -1,0 +1,100 @@
+# Sweety — Blood Glucose Tracker
+
+Sweety helps patients record blood glucose readings throughout the day and review their history. Each account has a private reading log with a daily schedule, editable history, and three calendar-based reports. This is a glucose tracking tool.
+
+## Run locally
+
+You need Node.js 22.12+ (developed on Node.js 24), npm, and PostgreSQL 16+. These two Docker commands start isolated development and test databases. The passwords below are local examples.
+
+```sh
+npm ci
+docker run -d --name sweety-dev-db -e POSTGRES_USER=sweety -e POSTGRES_PASSWORD=sweety_dev_only -e POSTGRES_DB=sweety -p 127.0.0.1:55432:5432 postgres:16
+docker run -d --name sweety-test-db -e POSTGRES_USER=sweety -e POSTGRES_PASSWORD=sweety_test_only -e POSTGRES_DB=sweety_test -p 127.0.0.1:55433:5432 postgres:16
+cp .env.example .env
+```
+
+If you already have PostgreSQL, create separate databases for development and testing and set the URLs accordingly. For the example containers, set `DATABASE_URL=postgresql://sweety:sweety_dev_only@127.0.0.1:55432/sweety` and `TEST_DATABASE_URL=postgresql://sweety:sweety_test_only@127.0.0.1:55433/sweety_test` in `.env`. Replace the session secret placeholder with a random value. Generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
+
+Once PostgreSQL accepts connections:
+
+```sh
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+Open [Sweety on localhost](http://localhost:5173). Seeding is optional and targets a fictional patient. It adds sample days in the current and preceding months and can be repeated safely. The public demonstration login is `demo@sweety.example` with password `SweetyDemo2026!`.
+
+Run only the API with `npm run dev:server` or only Vite with `npm run dev:client`. To serve the production build on port 3000:
+
+```sh
+npm run build
+CLIENT_ORIGIN=http://localhost:3000 npm start
+```
+
+### Environment
+
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | Express port and Vite API proxy target. Default 3000. |
+| `DATABASE_URL` | Development or deployment PostgreSQL connection. |
+| `TEST_DATABASE_URL` | Separate test database URL. The database name must end in `_test`. |
+| `SESSION_SECRET` | Random session signing secret with at least 32 characters. |
+| `CLIENT_ORIGIN` | Browser origin allowed for writes. Use the URL you open in a browser. |
+| `APP_TIMEZONE` | IANA timezone for checking “today” and calculating seed dates. Defaults to `Asia/Kolkata`. |
+| `COOKIE_SECURE` | Enable for HTTPS. Local loopback HTTP uses `false`. |
+| `TRUST_PROXY` | Number of trusted reverse proxies. The default is zero. |
+
+### Tests and checks
+
+```sh
+npm run test:server
+npm run lint
+npm run build
+```
+
+Vitest and Supertest exercise the real Express API against PostgreSQL. Each suite creates a uniquely named schema in the test database, applies migrations, and drops only its own schema afterward. Development data is unaffected.
+
+## Architecture and schema
+
+React, Vite, React Router, Lucide, and CSS render the client. Requests use relative `/api` URLs. Express validates inputs and reads the account identity from a server-side session. The `pg` pool sends parameterized SQL to PostgreSQL. PostgreSQL provides constraints, ownership filters, and aggregation.
+
+| Location | Responsibility |
+| --- | --- |
+| `client/src` | Pages, components, auth state, and API calls |
+| `server/src` | Express app, route handlers, middleware, and configuration |
+| `server/migrations`, `server/seeds` | SQL changes and fictional fixture generation |
+| `shared` | Calendar date and glucose validation used by browser and server |
+| `server/tests` | Integration tests and isolated database setup |
+
+`users` stores a UUID, name, normalized unique email, bcrypt hash, and timestamps. `readings` stores a UUID, owner UUID, calendar date, slot, glucose value, and timestamps. The foreign key ties each reading to one account. A range check and slot check protect the stored values. A unique constraint on owner, date, and slot also limits a day to four readings under concurrent writes. The history index supports owner-scoped ordering. `sessions` stores expiring server-side sessions. Versioned migrations use a transaction and advisory lock.
+
+## API
+
+Successful JSON responses use `{ "data": ... }`. Errors use `{ "error": { "code": "...", "message": "...", "fields": { ... } } }`, with field messages where applicable. Reading creation returns 201. Successful logout and deletion return 204. Expired or missing sessions return 401. An inaccessible or missing reading returns 404. Validation failures return 400, and conflicts return 409.
+
+| Method and path | Input or result |
+| --- | --- |
+| `POST /api/auth/register` | `name`, `email`, `password`. Creates an account and signs it in. |
+| `POST /api/auth/login` | `email`, `password`. Starts a new session. |
+| `GET /api/auth/me` | Current account and app timezone. |
+| `POST /api/auth/logout` | Revokes the browser session. |
+| `GET /api/readings` | Owned reading history. |
+| `POST /api/readings` | `date`, `timeSlot`, `glucoseValue`. |
+| `GET /api/readings/:id` | A single owned reading. |
+| `PATCH /api/readings/:id` | Changes one or more reading fields. |
+| `DELETE /api/readings/:id` | Deletes an owned reading. |
+| `GET /api/reports/daily?date=YYYY-MM-DD` | Selected date, statistics, and ordered reading breakdown. |
+| `GET /api/reports/month-to-date?date=YYYY-MM-DD` | First day of the selected month through the selected date. |
+| `GET /api/reports/monthly?date=YYYY-MM-DD` | Entire calendar month preceding the selected month. |
+| `GET /api/health` | 200 if PostgreSQL responds, otherwise 503. |
+
+### Validation and reports
+
+Send a real calendar date in `YYYY-MM-DD`. Dates after today in the configured timezone are rejected. Use one of `morning_fasting`, `after_breakfast`, `after_lunch`, and `after_dinner`. A glucose value is required and must be a whole number from 40 through 600 mg/dL. Duplicate slots and full days return distinct messages. An edit can keep its existing date and slot.
+
+All report ranges include both endpoints. With 15 October 2026 selected, Daily covers 15 October, Month-to-date covers 1–15 October, and Monthly covers 1–30 September. Highest and lowest show individual values. Average uses all readings in the range and is rounded to one decimal place. Empty reports have a count of zero and missing glucose statistics.
+
+### Notes and assumptions
+
+The input range defines acceptable data entry. Sweety presents values and units without clinical classifications. A single configurable calendar timezone defines today across all accounts. Sessions expire after eight hours of inactivity. For deeper implementation notes, see the project guide when completing the final documentation.

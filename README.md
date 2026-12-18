@@ -206,6 +206,6 @@ The input range defines acceptable data entry. Sweety presents values and units 
 
 With more time, I would add password recovery, audited assignment management, automated browser tests in CI, and per-account timezones. I would also move rate-limit state into shared infrastructure for a multi-instance deployment.
 
-## Learn and demonstrate
+## Architecture and demo walkthrough
 
-[Project guide](docs/PROJECT_GUIDE.md) · [Interview preparation](docs/INTERVIEW_PREPARATION.md) · [2–3 minute demo script](docs/DEMO_SCRIPT.md) · [Development checklist](TASKS.md) · [Session handoff](HANDOFF.md)
+[Technical architecture](docs/ARCHITECTURE.md) · [2–3 minute demo script](docs/DEMO_SCRIPT.md)

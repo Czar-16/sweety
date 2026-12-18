@@ -2,6 +2,10 @@
 
 Sweety helps patients record blood glucose readings throughout the day and review their history. Each account has a private reading log with a daily schedule, editable history, and three calendar-based reports. This is a glucose tracking tool.
 
+![Desktop patient dashboard showing daily progress, glucose statistics, four time slots, and recent readings](docs/screenshots/dashboard.png)
+
+*Patient dashboard showing the day’s progress and recent glucose readings.*
+
 ## Features
 
 - Accounts with persistent sign-in, private reading history, and sign-out.
@@ -11,9 +15,44 @@ Sweety helps patients record blood glucose readings throughout the day and revie
 
 ## Screenshots
 
-![The Sweety desktop dashboard showing a fictional patient’s readings and daily progress](docs/screenshots/dashboard.png)
-
-[Sign-in](docs/screenshots/login.png) · [Add reading](docs/screenshots/add-reading.png) · [Reading history](docs/screenshots/reading-history.png) · [Monthly report](docs/screenshots/monthly-report.png) · [Mobile dashboard](docs/screenshots/dashboard-mobile.png) · [Doctor portal](docs/screenshots/doctor-portal.png)
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/login.png"><img src="docs/screenshots/login.png" alt="Sign-in page with email and password fields" width="440"></a><br>
+      <strong>Sign-in</strong><br>
+      Email and password access to a private account.
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/add-reading.png"><img src="docs/screenshots/add-reading.png" alt="Add reading dialog showing an after-lunch glucose entry" width="440"></a><br>
+      <strong>Add a reading</strong><br>
+      Enter a glucose value for a selected date and time slot.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/reading-history.png"><img src="docs/screenshots/reading-history.png" alt="Reading history table with edit, delete, and pagination controls" width="440"></a><br>
+      <strong>Reading history</strong><br>
+      Browse, edit, or delete saved readings.
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/monthly-report.png"><img src="docs/screenshots/monthly-report.png" alt="Monthly report with summary statistics and a daily average line chart" width="440"></a><br>
+      <strong>Monthly report</strong><br>
+      Review the previous month’s glucose statistics and daily averages.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/doctor-portal.png"><img src="docs/screenshots/doctor-portal.png" alt="Doctor portal with an assigned patient selected and their monthly report open" width="440"></a><br>
+      <strong>Doctor portal</strong><br>
+      View reports for an assigned patient with read-only access.
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/dashboard-mobile.png"><img src="docs/screenshots/dashboard-mobile.png" alt="Mobile patient dashboard with daily progress, summary cards, and time slots" width="128"></a><br>
+      <strong>Mobile dashboard</strong><br>
+      Check daily progress and manage readings on a phone.
+    </td>
+  </tr>
+</table>
 
 ## Run locally
 
